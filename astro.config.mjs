@@ -7,4 +7,6 @@ export default defineConfig({
   trailingSlash: "ignore",
   integrations: [sitemap()],
   image: { responsiveStyles: true },
+  // El visor 3D (Three.js) es un bloque grande pero se carga solo bajo demanda
+  vite: { build: { chunkSizeWarningLimit: 700 } },
 });

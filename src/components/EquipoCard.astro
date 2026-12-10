@@ -12,7 +12,7 @@ interface Props {
 const { equipo: e, delay = 0 } = Astro.props;
 ---
 
-<article class="eq reveal" data-cat={e.categoria} style={`--d:${delay}s`}>
+<article class="eq reveal" data-tilt data-cat={e.categoria} style={`--d:${delay}s`}>
   <a href={`/equipos/${e.slug}/`} class="eq__media" aria-label={`Ver ${e.nombre}`}>
     <Image src={e.imagen} alt={e.nombre} widths={[360, 560, 760]} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 380px" loading="lazy" />
     <span class="eq__alt"><b>{e.altura}</b>m</span>
@@ -44,7 +44,6 @@ const { equipo: e, delay = 0 } = Astro.props;
   }
   .eq:hover {
     border-color: rgba(226, 56, 47, 0.5);
-    transform: translateY(-6px);
   }
   .eq__media {
     position: relative;

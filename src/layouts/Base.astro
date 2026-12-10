@@ -105,6 +105,27 @@ const negocio = {
         { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
       );
       document.querySelectorAll(".reveal, [data-animate]").forEach((el) => io.observe(el));
+
+      // Inclinación 3D de tarjetas
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {
+          el.addEventListener("pointermove", (e) => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            el.classList.add("is-tilting");
+            el.style.setProperty("--ry", `${(x - 0.5) * 10}deg`);
+            el.style.setProperty("--rx", `${(0.5 - y) * 10}deg`);
+            el.style.setProperty("--ty", "-6px");
+            el.style.setProperty("--mx", `${x * 100}%`);
+            el.style.setProperty("--my", `${y * 100}%`);
+          });
+          el.addEventListener("pointerleave", () => {
+            el.classList.remove("is-tilting");
+            ["--rx", "--ry", "--ty"].forEach((p) => el.style.removeProperty(p));
+          });
+        });
+      }
     </script>
   </body>
 </html>
@@ -123,7 +144,7 @@ const negocio = {
     background: #25d366;
     color: #fff;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    transition: transform 0.3s var(--ease);
+    transition: transform 0.3s var(--ease), opacity 0.3s;
   }
   .wa-float::before {
     content: "";
@@ -139,6 +160,11 @@ const negocio = {
   }
   .wa-float:hover {
     transform: scale(1.08);
+  }
+  :global(body.menu-open) .wa-float {
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
   }
   .wa-float__tip {
     position: absolute;

@@ -6,19 +6,77 @@ interface Props {
 const { items = FAQ } = Astro.props;
 ---
 
-<div class="faq">
+<div class="faq" data-faq>
   {
     items.map((f, i) => (
-      <details class="faq__item reveal" style={`--d:${i * 0.05}s`} name="faq">
+      <details class="faq__item reveal" style={`--d:${i * 0.05}s`}>
         <summary>
-          <span>{f.p}</span>
+          <span class="faq__n">{String(i + 1).padStart(2, "0")}</span>
+          <span class="faq__p">{f.p}</span>
           <i aria-hidden="true" />
         </summary>
-        <p>{f.r}</p>
+        <div class="faq__body">
+          <p>{f.r}</p>
+        </div>
       </details>
     ))
   }
 </div>
+
+<script>
+  // Apertura y cierre suaves: se anima la altura del contenido con Web Animations.
+  // Solo una pregunta abierta a la vez (acordeón).
+  const DUR = 420;
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const animar = (det: HTMLDetailsElement, abrir: boolean) => {
+    const body = det.querySelector<HTMLElement>(".faq__body")!;
+    body.getAnimations().forEach((a) => a.cancel());
+    if (reduce) {
+      det.open = abrir;
+      det.classList.toggle("is-open", abrir);
+      return;
+    }
+    if (abrir) {
+      det.open = true;
+      det.classList.add("is-open");
+      const h = body.scrollHeight;
+      body.animate(
+        [
+          { height: "0px", opacity: 0 },
+          { height: `${h}px`, opacity: 1 },
+        ],
+        { duration: DUR, easing: EASE },
+      );
+    } else {
+      det.classList.remove("is-open");
+      const h = body.offsetHeight;
+      const a = body.animate(
+        [
+          { height: `${h}px`, opacity: 1 },
+          { height: "0px", opacity: 0 },
+        ],
+        { duration: DUR * 0.8, easing: EASE },
+      );
+      a.onfinish = () => {
+        if (!det.classList.contains("is-open")) det.open = false;
+      };
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-faq]").forEach((faq) => {
+    const items = [...faq.querySelectorAll<HTMLDetailsElement>("details")];
+    items.forEach((det) => {
+      det.querySelector("summary")!.addEventListener("click", (e) => {
+        e.preventDefault();
+        const abrir = !det.classList.contains("is-open");
+        if (abrir) items.filter((o) => o !== det && o.classList.contains("is-open")).forEach((o) => animar(o, false));
+        animar(det, abrir);
+      });
+    });
+  });
+</script>
 
 <style>
   .faq {
@@ -29,15 +87,23 @@ const { items = FAQ } = Astro.props;
     border: 1px solid rgba(0, 0, 0, 0.12);
     border-radius: var(--radius);
     background: #fff;
-    transition: border-color 0.3s;
+    overflow: hidden;
+    transition:
+      border-color 0.35s,
+      box-shadow 0.35s,
+      transform 0.35s var(--ease);
   }
-  .faq__item[open] {
+  .faq__item:hover {
+    transform: translateX(4px);
+  }
+  .faq__item.is-open {
     border-color: var(--red);
+    box-shadow: 0 18px 40px -24px rgba(177, 33, 31, 0.55);
+    transform: none;
   }
   summary {
     list-style: none;
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 1rem;
     padding: 1.25rem 1.4rem;
@@ -48,14 +114,29 @@ const { items = FAQ } = Astro.props;
   summary::-webkit-details-marker {
     display: none;
   }
+  .faq__n {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--ink-muted);
+    transition: color 0.35s;
+  }
+  .faq__item.is-open .faq__n {
+    color: var(--red);
+  }
+  .faq__p {
+    flex: 1;
+  }
   summary i {
     position: relative;
     flex-shrink: 0;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: var(--paper-2);
-    transition: background 0.3s, transform 0.4s var(--ease);
+    transition:
+      background 0.35s,
+      transform 0.5s var(--ease);
   }
   summary i::before,
   summary i::after {
@@ -67,20 +148,24 @@ const { items = FAQ } = Astro.props;
     height: 2px;
     background: var(--ink-text);
     translate: -50% -50%;
+    transition: background 0.35s;
   }
   summary i::after {
     rotate: 90deg;
   }
-  .faq__item[open] summary i {
+  .faq__item.is-open summary i {
     background: var(--red);
     transform: rotate(135deg);
   }
-  .faq__item[open] summary i::before,
-  .faq__item[open] summary i::after {
+  .faq__item.is-open summary i::before,
+  .faq__item.is-open summary i::after {
     background: #fff;
   }
-  .faq__item p {
-    padding: 0 1.4rem 1.4rem;
+  .faq__body {
+    overflow: hidden;
+  }
+  .faq__body p {
+    padding: 0 1.4rem 1.4rem calc(1.4rem + 2.2rem);
     color: var(--ink-muted);
   }
 </style>

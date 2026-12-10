@@ -199,6 +199,7 @@ p {
 }
 
 .btn svg {
+  flex-shrink: 0;
   width: 1.1em;
   height: 1.1em;
 }
@@ -266,6 +267,61 @@ p {
 .reveal.is-in {
   opacity: 1;
   transform: none;
+}
+
+/* Inclinación 3D al pasar el mouse (solo con puntero fino) */
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt] {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  [data-tilt].is-in,
+  [data-tilt]:not(.reveal) {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  }
+  [data-tilt].is-tilting {
+    transition:
+      transform 0.15s ease-out,
+      border-color 0.3s !important;
+    transition-delay: 0s !important;
+  }
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.1), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: 3;
+  }
+  [data-tilt].is-tilting::after {
+    opacity: 1;
+  }
+}
+
+/* Transición suave entre páginas (navegadores compatibles, sin JS) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-salida 0.25s ease-in both;
+}
+::view-transition-new(root) {
+  animation: vt-entrada 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vt-salida {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes vt-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 .sr-only {

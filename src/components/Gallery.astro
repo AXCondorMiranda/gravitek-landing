@@ -1,0 +1,217 @@
+---
+import { Image, getImage } from "astro:assets";
+import type { Foto } from "../data/proyectos";
+import { TIPOS } from "../data/proyectos";
+import Icon from "./Icon.astro";
+
+interface Props {
+  fotos: Foto[];
+}
+const { fotos } = Astro.props;
+// Versión grande para el visor, generada en build
+const grandes = await Promise.all(fotos.map((f) => getImage({ src: f.imagen, width: 1400, format: "webp", quality: 72 })));
+---
+
+<div class="gal" data-gal>
+  {
+    fotos.map((f, i) => (
+      <figure class="gal__item reveal" data-tipo={f.tipo} style={`--d:${(i % 3) * 0.08}s`}>
+        <button class="gal__btn" data-full={grandes[i].src} data-cap={`${f.titulo} · ${f.lugar}`} aria-label={`Ampliar: ${f.titulo}`}>
+          <Image src={f.imagen} alt={f.titulo} widths={[400, 700, 1000]} sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 400px" loading="lazy" />
+          <figcaption>
+            <small>{TIPOS[f.tipo]}</small>
+            {f.titulo}
+          </figcaption>
+          <span class="gal__zoom">
+            <Icon name="search" />
+          </span>
+        </button>
+      </figure>
+    ))
+  }
+</div>
+
+<dialog class="lb" data-lb aria-label="Foto ampliada">
+  <button class="lb__close" data-close aria-label="Cerrar"><Icon name="close" /></button>
+  <button class="lb__nav lb__nav--prev" data-prev aria-label="Foto anterior"><Icon name="arrow" /></button>
+  <img data-img alt="" />
+  <button class="lb__nav lb__nav--next" data-next aria-label="Foto siguiente"><Icon name="arrow" /></button>
+  <p data-cap></p>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-gal]").forEach((gal) => {
+    const lb = gal.nextElementSibling as HTMLDialogElement;
+    const img = lb.querySelector<HTMLImageElement>("[data-img]")!;
+    const cap = lb.querySelector<HTMLElement>("[data-cap]")!;
+    let idx = 0;
+    const visibles = () =>
+      [...gal.querySelectorAll<HTMLButtonElement>(".gal__btn")].filter((b) => !b.closest<HTMLElement>(".gal__item")!.hidden);
+    const mostrar = (i: number) => {
+      const lista = visibles();
+      idx = (i + lista.length) % lista.length;
+      const b = lista[idx];
+      img.src = b.dataset.full!;
+      img.alt = b.dataset.cap!;
+      cap.textContent = b.dataset.cap!;
+    };
+    gal.addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>(".gal__btn");
+      if (!b) return;
+      mostrar(visibles().indexOf(b));
+      lb.showModal();
+    });
+    lb.querySelector("[data-close]")!.addEventListener("click", () => lb.close());
+    lb.querySelector("[data-prev]")!.addEventListener("click", () => mostrar(idx - 1));
+    lb.querySelector("[data-next]")!.addEventListener("click", () => mostrar(idx + 1));
+    lb.addEventListener("click", (e) => e.target === lb && lb.close());
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") mostrar(idx - 1);
+      if (e.key === "ArrowRight") mostrar(idx + 1);
+    });
+  });
+</script>
+
+<style>
+  .gal {
+    columns: 3 300px;
+    column-gap: 1rem;
+  }
+  .gal__item {
+    margin: 0 0 1rem;
+    break-inside: avoid;
+  }
+  .gal__item[hidden] {
+    display: none;
+  }
+  .gal__btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--steel);
+    text-align: left;
+  }
+  .gal__btn :global(img) {
+    width: 100%;
+    height: auto;
+    transition: transform 0.9s var(--ease), filter 0.5s;
+  }
+  .gal__btn:hover :global(img) {
+    transform: scale(1.05);
+  }
+  .gal__btn figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 3rem 1.1rem 1rem;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.85));
+    font-family: var(--display);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1.25rem;
+    line-height: 1.05;
+    color: #fff;
+    transform: translateY(30%);
+    opacity: 0;
+    transition: 0.45s var(--ease);
+  }
+  .gal__btn figcaption small {
+    display: block;
+    font-family: var(--body);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--yellow);
+    margin-bottom: 0.25rem;
+  }
+  .gal__btn:hover figcaption,
+  .gal__btn:focus-visible figcaption {
+    transform: none;
+    opacity: 1;
+  }
+  .gal__zoom {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: 0.35s var(--ease);
+  }
+  .gal__zoom :global(svg) {
+    width: 18px;
+  }
+  .gal__btn:hover .gal__zoom {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: none) {
+    .gal__btn figcaption {
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  .lb {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 94vw;
+    max-height: 94vh;
+    overflow: visible;
+  }
+  .lb::backdrop {
+    background: rgba(5, 5, 6, 0.94);
+  }
+  .lb img {
+    max-width: 94vw;
+    max-height: 84vh;
+    border-radius: 10px;
+    margin-inline: auto;
+  }
+  .lb p {
+    text-align: center;
+    color: var(--text);
+    margin-top: 0.8rem;
+  }
+  .lb__close,
+  .lb__nav {
+    position: fixed;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+  .lb__close {
+    top: 1rem;
+    right: 1rem;
+    background: var(--red);
+  }
+  .lb__nav {
+    top: 50%;
+  }
+  .lb__nav--prev {
+    left: 1rem;
+    transform: rotate(180deg);
+  }
+  .lb__nav--next {
+    right: 1rem;
+  }
+  .lb__close :global(svg),
+  .lb__nav :global(svg) {
+    width: 22px;
+  }
+</style>

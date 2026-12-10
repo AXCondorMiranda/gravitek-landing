@@ -1,0 +1,297 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Faq from "../components/Faq.astro";
+import { wa } from "../data/site";
+import hero from "../assets/fondos/bg-soporte-tecnico.webp";
+
+const servicios = [
+  { icon: "search" as const, t: "Diagnóstico especializado", d: "Evaluación técnica completa para detectar fallas y prevenir paradas inesperadas." },
+  { icon: "pin" as const, t: "Atención en campo", d: "Intervención directa en obra para reducir tiempos de inactividad." },
+  { icon: "gear" as const, t: "Repuestos originales", d: "Componentes certificados que garantizan seguridad y durabilidad." },
+  { icon: "clock" as const, t: "Soporte 24/7", d: "Asistencia rápida para emergencias técnicas en cualquier momento." },
+];
+const checklist = [
+  "Sistema hidráulico y fugas",
+  "Baterías, cargador y motor",
+  "Controles de plataforma y base",
+  "Sensores de inclinación y sobrecarga",
+  "Frenos, llantas y tracción",
+  "Barandas, puertas y anclajes",
+  "Alarmas y parada de emergencia",
+  "Documentación y checklist firmado",
+];
+const faq = [
+  { p: "¿Atienden equipos que no son de Gravitek?", r: "Sí. Damos mantenimiento a plataformas tijera y manlift de las principales marcas, sean propias del cliente o alquiladas a terceros." },
+  { p: "¿Cada cuánto debo hacer mantenimiento preventivo?", r: "Depende de las horas de uso y del entorno de trabajo. Te proponemos un plan según el manual del fabricante y la intensidad de tu operación." },
+  { p: "¿Pueden ir a mi obra en provincia?", r: "Sí, coordinamos la visita técnica en Lima y provincia según el tipo de intervención." },
+];
+
+// Dibuja un engranaje con n dientes trapezoidales (radio exterior R, interior r)
+function gearPath(cx: number, cy: number, R: number, r: number, n: number) {
+  const pts: string[] = [];
+  const paso = (Math.PI * 2) / n;
+  for (let i = 0; i < n; i++) {
+    const a = i * paso;
+    const ang = [a, a + paso * 0.18, a + paso * 0.42, a + paso * 0.6];
+    const rad = [r, R, R, r];
+    ang.forEach((t, k) => pts.push(`${(cx + rad[k] * Math.cos(t)).toFixed(1)},${(cy + rad[k] * Math.sin(t)).toFixed(1)}`));
+  }
+  return `M${pts.join("L")}Z`;
+}
+---
+
+<Base
+  title="Mantenimiento de Plataformas Elevadoras y Manlift en Lima"
+  description="Mantenimiento preventivo y correctivo de plataformas tijera y manlift en Lima y provincia. Diagnóstico, atención en campo, repuestos originales y soporte 24/7."
+  image={hero}
+>
+  <PageHero eyebrow="Servicio técnico" title="Mantenimiento que <em>no te deja</em> en el aire" lead="Preventivo y correctivo para plataformas tijera y manlift de todas las marcas, en taller o directamente en tu obra." image={hero} migas={[{ href: "/mantenimiento/", label: "Mantenimiento" }]}>
+    <a href={wa("Hola Gravitek, necesito mantenimiento para un equipo.")} target="_blank" rel="noopener noreferrer" class="btn btn--lg" style="margin-top:2rem"><Icon name="wrench" /> Solicitar mantenimiento</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Qué incluye</span>
+          <h2>Soporte técnico<br /><span class="red">de principio a fin</span></h2>
+        </div>
+        <p class="lead">Un equipo detenido es un proyecto detenido. Por eso atendemos rápido, con técnicos especializados y repuestos originales.</p>
+      </div>
+      <div class="srv">
+        {servicios.map((s, i) => (
+          <div class="srv__item reveal" style={`--d:${i * 0.07}s`}>
+            <span class="srv__icon"><Icon name={s.icon} /></span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--carbon">
+    <div class="container tipos">
+      <div class="tipo reveal">
+        <span class="tipo__tag">Preventivo</span>
+        <h3>Antes de que falle</h3>
+        <p>Inspecciones programadas según horas de uso y manual del fabricante. Reduce paradas, alarga la vida útil y mantiene tus certificaciones al día.</p>
+      </div>
+      <div class="tipo tipo--red reveal" style="--d:.1s">
+        <span class="tipo__tag">Correctivo</span>
+        <h3>Cuando ya falló</h3>
+        <p>Diagnóstico y reparación en campo o taller. Priorizamos devolver el equipo a operación en el menor tiempo posible.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section blueprint">
+    <div class="container check">
+      <div class="gears" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <g class="gear gear--a" style="transform-origin: 160px 170px">
+            <path d={gearPath(160, 170, 110, 88, 12)} fill="#26292e" stroke="#e2382f" stroke-width="3" />
+            <circle cx="160" cy="170" r="36" fill="#0c0d0f" stroke="#e2382f" stroke-width="3" />
+          </g>
+          <g class="gear gear--b" style="transform-origin: 300px 290px">
+            <path d={gearPath(300, 290, 70, 54, 9)} fill="#1d1f23" stroke="#f2b705" stroke-width="3" />
+            <circle cx="300" cy="290" r="22" fill="#0c0d0f" stroke="#f2b705" stroke-width="3" />
+          </g>
+          <g class="gear gear--c" style="transform-origin: 310px 90px">
+            <path d={gearPath(310, 90, 46, 34, 7)} fill="#1d1f23" stroke="#a5a3a8" stroke-width="2.5" />
+            <circle cx="310" cy="90" r="13" fill="#0c0d0f" stroke="#a5a3a8" stroke-width="2.5" />
+          </g>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">Checklist técnico</span>
+        <h2>Lo que revisamos<br />en cada servicio</h2>
+        <ul class="list" data-animate>
+          {checklist.map((c, i) => (
+            <li style={`--d:${0.15 + i * 0.12}s`}><span class="tick"><Icon name="check" /></span>{c}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container faqm">
+      <div>
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Sobre el servicio</h2>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .srv {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .srv__item {
+    padding: 2rem 1.6rem;
+    border-radius: var(--radius);
+    background: var(--steel);
+    border: 1px solid var(--line);
+    transition: border-color 0.3s, transform 0.4s var(--ease);
+  }
+  .srv__item:hover {
+    border-color: rgba(226, 56, 47, 0.5);
+    transform: translateY(-6px);
+  }
+  .srv__icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--red);
+    margin-bottom: 1.4rem;
+  }
+  .srv__icon :global(svg) {
+    width: 26px;
+  }
+  .srv__item h3 {
+    margin-bottom: 0.5rem;
+  }
+  .srv__item p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .tipos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .tipo {
+    padding: clamp(2rem, 4vw, 3.2rem);
+    border-radius: var(--radius);
+    background: var(--steel);
+    border: 1px solid var(--line);
+  }
+  .tipo--red {
+    background: var(--red);
+    border-color: transparent;
+  }
+  .tipo__tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .tipo--red .tipo__tag {
+    color: #fff;
+    opacity: 0.8;
+  }
+  .tipo h3 {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    margin: 0.6rem 0 1rem;
+  }
+  .tipo p {
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 48ch;
+  }
+  .check {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .gears svg {
+    width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
+  }
+  .gear--a {
+    animation: spin 14s linear infinite;
+  }
+  .gear--b {
+    animation: spin 9.5s linear infinite reverse;
+  }
+  .gear--c {
+    animation: spin 7s linear infinite reverse;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .list li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    background: var(--steel);
+    border: 1px solid var(--line);
+    font-weight: 500;
+    opacity: 0.35;
+    transition: opacity 0.5s var(--d);
+  }
+  .tick {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    transition: background 0.4s var(--d), border-color 0.4s var(--d);
+  }
+  .tick :global(svg) {
+    width: 16px;
+    stroke-width: 3;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 0.5s var(--d);
+  }
+  .list.is-in li {
+    opacity: 1;
+  }
+  .list.is-in .tick {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .list.is-in .tick :global(svg) {
+    stroke-dashoffset: 0;
+  }
+  .faqm {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 1000px) {
+    .srv {
+      grid-template-columns: 1fr 1fr;
+    }
+    .check,
+    .faqm,
+    .tipos {
+      grid-template-columns: 1fr;
+    }
+    .gears svg {
+      max-width: 300px;
+    }
+  }
+  @media (max-width: 560px) {
+    .srv {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+

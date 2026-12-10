@@ -1,0 +1,138 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { NAV, SITE, wa } from "../data/site";
+import { EQUIPOS } from "../data/equipos";
+---
+
+<footer class="ft">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="container ft__cta">
+    <h2>¿Listo para <span class="red">subir</span>?</h2>
+    <div class="ft__cta-btns">
+      <a href={wa("Hola Gravitek, quiero cotizar un equipo.")} target="_blank" rel="noopener noreferrer" class="btn btn--lg"><Icon name="whatsapp" /> Cotizar por WhatsApp</a>
+      <a href={`tel:${SITE.telefonoIntl}`} class="btn btn--ghost btn--lg"><Icon name="phone" /> {SITE.telefono}</a>
+    </div>
+  </div>
+
+  <div class="container ft__grid">
+    <div class="ft__brand">
+      <Logo class="ft__logo" />
+      <p>Alquiler, venta y mantenimiento de plataformas elevadoras. Equipos certificados y atención inmediata en Lima y provincia.</p>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h4>Equipos</h4>
+      <ul>
+        {EQUIPOS.map((e) => <li><a href={`/equipos/${e.slug}/`}>{e.nombre}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul class="ft__contacto">
+        <li><Icon name="pin" /> {SITE.ciudad}</li>
+        <li><Icon name="phone" /> <a href={`tel:${SITE.telefonoIntl}`}>{SITE.telefono}</a></li>
+        <li><Icon name="mail" /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><Icon name="clock" /> Soporte técnico 24/7</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container ft__bottom">
+    <span>© {new Date().getFullYear()} {SITE.marca}. Todos los derechos reservados.</span>
+    <span>Lima · Perú</span>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    background: var(--carbon);
+    margin-top: 0;
+  }
+  .ft__cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-block: 4.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .ft__cta h2 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+  }
+  .ft__cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .ft__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.3fr;
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+  .ft__brand p {
+    color: var(--muted);
+    margin-top: 1.2rem;
+    max-width: 34ch;
+    font-size: 0.95rem;
+  }
+  .ft :global(.ft__logo) {
+    width: 190px;
+  }
+  .ft h4 {
+    font-size: 1rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin-bottom: 1.1rem;
+    font-weight: 600;
+  }
+  .ft ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+  }
+  .ft ul a:hover {
+    color: var(--red-hot);
+  }
+  .ft__contacto li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ft__contacto :global(svg) {
+    width: 18px;
+    color: var(--red-hot);
+    flex-shrink: 0;
+  }
+  .ft__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-block: 1.6rem 6rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 900px) {
+    .ft__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .ft__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

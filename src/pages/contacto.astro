@@ -1,0 +1,279 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { SITE, wa } from "../data/site";
+import { EQUIPOS } from "../data/equipos";
+import hero from "../assets/fondos/bg-cta.webp";
+---
+
+<Base
+  title="Contacto y Cotizaciones"
+  description="Cotiza el alquiler, compra o mantenimiento de plataformas elevadoras con Gravitek. Respuesta inmediata por WhatsApp al 923 428 761."
+  image={hero}
+>
+  <PageHero eyebrow="Contacto" title="Cotiza en <em>minutos</em>" lead="Completa los datos y te llevamos a WhatsApp con tu solicitud lista para enviar. Sin formularios que esperan respuesta." image={hero} migas={[{ href: "/contacto/", label: "Contacto" }]} />
+
+  <section class="section">
+    <div class="container ct">
+      <form class="form" data-form data-wa={wa("")} data-conv={SITE.conversion}>
+        <h2>Arma tu cotización</h2>
+
+        <fieldset class="form__seg">
+          <legend>¿Qué necesitas?</legend>
+          <label><input type="radio" name="servicio" value="Alquiler" checked /><span>Alquiler</span></label>
+          <label><input type="radio" name="servicio" value="Compra" /><span>Compra</span></label>
+          <label><input type="radio" name="servicio" value="Mantenimiento" /><span>Mantenimiento</span></label>
+        </fieldset>
+
+        <div class="form__row">
+          <label class="field">
+            <span>Equipo</span>
+            <select name="equipo">
+              <option value="">Aún no sé, necesito asesoría</option>
+              {EQUIPOS.map((e) => <option value={e.nombre}>{e.nombre}</option>)}
+            </select>
+          </label>
+          <label class="field">
+            <span>Tiempo de alquiler</span>
+            <select name="tiempo">
+              <option value="">—</option>
+              <option>1 día</option>
+              <option>1 semana</option>
+              <option>1 mes</option>
+              <option>Más de 1 mes</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form__row">
+          <label class="field">
+            <span>Ubicación de la obra</span>
+            <input name="ubicacion" placeholder="Distrito o ciudad" autocomplete="address-level2" />
+          </label>
+          <label class="field">
+            <span>Fecha de inicio</span>
+            <input name="fecha" type="date" />
+          </label>
+        </div>
+
+        <div class="form__row">
+          <label class="field">
+            <span>Nombre</span>
+            <input name="nombre" placeholder="Tu nombre" autocomplete="name" />
+          </label>
+          <label class="field">
+            <span>Empresa</span>
+            <input name="empresa" placeholder="Opcional" autocomplete="organization" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Detalles</span>
+          <textarea name="detalle" rows="3" placeholder="Altura de trabajo, tipo de terreno, interior o exterior…"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn--lg form__send"><Icon name="whatsapp" /> Enviar por WhatsApp</button>
+        <p class="form__note">Se abrirá WhatsApp con tu mensaje listo. Tú decides cuándo enviarlo.</p>
+      </form>
+
+      <aside class="side">
+        <a href={wa("Hola Gravitek, quiero cotizar un equipo.")} target="_blank" rel="noopener noreferrer" class="side__card side__card--wa">
+          <Icon name="whatsapp" />
+          <div><small>WhatsApp</small><strong>{SITE.telefono}</strong></div>
+        </a>
+        <a href={`tel:${SITE.telefonoIntl}`} class="side__card">
+          <Icon name="phone" />
+          <div><small>Llámanos</small><strong>{SITE.telefono}</strong></div>
+        </a>
+        <a href={`mailto:${SITE.email}`} class="side__card">
+          <Icon name="mail" />
+          <div><small>Correo</small><strong>{SITE.email}</strong></div>
+        </a>
+        <div class="side__card">
+          <Icon name="pin" />
+          <div><small>Cobertura</small><strong>Lima y provincia</strong></div>
+        </div>
+        <div class="side__card">
+          <Icon name="clock" />
+          <div><small>Soporte técnico</small><strong>24 horas, 7 días</strong></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-form]")!;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const v = (k: string) => String(d.get(k) ?? "").trim();
+    const lineas = [
+      `Hola Gravitek, quiero cotizar: ${v("servicio")}.`,
+      v("equipo") && `Equipo: ${v("equipo")}`,
+      v("tiempo") && v("servicio") === "Alquiler" && `Tiempo: ${v("tiempo")}`,
+      v("ubicacion") && `Ubicación: ${v("ubicacion")}`,
+      v("fecha") && `Fecha de inicio: ${v("fecha").split("-").reverse().join("/")}`,
+      v("detalle") && `Detalles: ${v("detalle")}`,
+      (v("nombre") || v("empresa")) && `— ${[v("nombre"), v("empresa")].filter(Boolean).join(", ")}`,
+    ].filter(Boolean);
+    window.open(`${form.dataset.wa}?text=${encodeURIComponent(lineas.join("\n"))}`, "_blank", "noopener");
+    if (typeof (window as any).gtag === "function") {
+      (window as any).gtag("event", "conversion", { send_to: form.dataset.conv });
+    }
+  });
+</script>
+
+<style>
+  .ct {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .form {
+    padding: clamp(1.5rem, 4vw, 2.6rem);
+    border-radius: var(--radius);
+    background: var(--steel);
+    border: 1px solid var(--line);
+    display: grid;
+    gap: 1.2rem;
+  }
+  .form h2 {
+    font-size: 2.4rem;
+  }
+  .form__seg {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .form__seg legend {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .form__seg input {
+    position: absolute;
+    opacity: 0;
+  }
+  .form__seg span {
+    display: inline-block;
+    padding: 0.7rem 1.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  .form__seg input:checked + span {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .form__seg input:focus-visible + span {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+  }
+  .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field span {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--text);
+    background: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    transition: border-color 0.2s;
+    color-scheme: dark;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--red-hot);
+  }
+  .form__send {
+    justify-self: start;
+    background: #1fa855;
+  }
+  .form__send:hover {
+    background: #25d366;
+  }
+  .form__note {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .side {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .side__card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: var(--radius);
+    background: var(--steel);
+    border: 1px solid var(--line);
+    transition: border-color 0.3s, transform 0.3s var(--ease);
+  }
+  a.side__card:hover {
+    border-color: var(--red-hot);
+    transform: translateX(4px);
+  }
+  .side__card :global(svg) {
+    width: 28px;
+    color: var(--red-hot);
+    flex-shrink: 0;
+  }
+  .side__card small {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .side__card strong {
+    font-size: 1.1rem;
+    word-break: break-word;
+  }
+  .side__card--wa {
+    background: #1fa855;
+    border-color: transparent;
+  }
+  .side__card--wa :global(svg),
+  .side__card--wa small {
+    color: #fff;
+  }
+  @media (max-width: 960px) {
+    .ct {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .form__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

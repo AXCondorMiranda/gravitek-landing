@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<Base title="Página no encontrada" description="La página que buscas no existe.">
+  <section class="nf blueprint">
+    <div class="container">
+      <span class="eyebrow">Error 404</span>
+      <h1>Esta altura<br /><span class="red">no existe</span></h1>
+      <p class="lead">La página que buscas no está disponible. Volvamos a terreno firme.</p>
+      <div class="nf__btns">
+        <a href="/" class="btn btn--lg">Ir al inicio</a>
+        <a href="/alquiler/" class="btn btn--ghost btn--lg">Ver equipos <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 90svh;
+    display: grid;
+    align-items: center;
+    padding-top: 100px;
+  }
+  .nf__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+</style>

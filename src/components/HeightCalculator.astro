@@ -1,0 +1,348 @@
+---
+import { EQUIPOS } from "../data/equipos";
+import { wa } from "../data/site";
+import Icon from "./Icon.astro";
+
+const datos = EQUIPOS.map(({ slug, nombre, altura, categoria, modelos }) => ({ slug, nombre, altura, categoria, modelos }));
+const ESCALA = 17; // px por metro en el SVG
+const BASE = 500;
+---
+
+<div class="calc" data-calc data-equipos={JSON.stringify(datos)} data-wa={wa("")}>
+  <div class="calc__panel">
+    <span class="eyebrow">Calculadora de altura</span>
+    <h2>¿Qué equipo <span class="red">necesito?</span></h2>
+    <p class="lead">Mueve el control hasta la altura del punto donde vas a trabajar y te recomendamos el equipo ideal.</p>
+
+    <label class="calc__label" for="altura">Altura del punto de trabajo</label>
+    <output class="calc__out" for="altura" data-out>10<small>m</small></output>
+    <input id="altura" type="range" min="4" max="26" step="1" value="10" data-range />
+    <div class="calc__scale" aria-hidden="true"><span>4 m</span><span>15 m</span><span>26 m</span></div>
+
+    <fieldset class="calc__opts">
+      <legend class="sr-only">Condiciones del trabajo</legend>
+      <label class="calc__switch">
+        <input type="checkbox" data-obst />
+        <span class="calc__track"></span>
+        Hay obstáculos o necesito alcance horizontal
+      </label>
+    </fieldset>
+
+    <div class="calc__result" data-result aria-live="polite">
+      <span class="calc__tag">Recomendado</span>
+      <strong data-nombre>Plataforma tijera 10 m</strong>
+      <span data-modelos class="calc__models"></span>
+      <div class="calc__btns">
+        <a class="btn" data-cotizar target="_blank" rel="noopener noreferrer" href="#"><Icon name="whatsapp" /> Cotizar este equipo</a>
+        <a class="btn btn--ghost" data-ficha href="#">Ver ficha</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc__visual" aria-hidden="true">
+    <svg viewBox="0 0 420 560">
+      <!-- edificio -->
+      <rect x="250" y="40" width="150" height="460" fill="#1d1f23" stroke="rgba(255,255,255,.12)" />
+      {Array.from({ length: 13 }, (_, i) => (
+        <g>
+          <rect x="268" y={60 + i * 34} width="30" height="20" fill="#26292e" />
+          <rect x="310" y={60 + i * 34} width="30" height="20" fill="#26292e" />
+          <rect x="352" y={60 + i * 34} width="30" height="20" fill="#26292e" />
+        </g>
+      ))}
+      <!-- regla -->
+      {[0, 5, 10, 15, 20, 25].map((m) => (
+        <g transform={`translate(0 ${BASE - m * ESCALA})`} font-family="Barlow Condensed" font-size="13" fill="#a5a3a8">
+          <line x1="24" x2="40" stroke="rgba(255,255,255,.35)" />
+          <text x="18" y="4" text-anchor="end">{m}</text>
+          <line x1="44" x2="246" stroke="rgba(255,255,255,.05)" stroke-dasharray="2 6" />
+        </g>
+      ))}
+      <!-- objetivo -->
+      <g data-target style={`transform: translateY(${-10 * ESCALA}px)`} class="calc__target">
+        <line x1="44" y1={BASE} x2="250" y2={BASE} stroke="#f2b705" stroke-dasharray="6 5" stroke-width="2" />
+        <circle cx="250" cy={BASE} r="7" fill="#f2b705" />
+        <circle cx="250" cy={BASE} r="14" fill="none" stroke="#f2b705" class="calc__ping" />
+      </g>
+      <!-- suelo -->
+      <line x1="10" y1={BASE + 2} x2="410" y2={BASE + 2} stroke="rgba(255,255,255,.3)" stroke-width="2" />
+
+      <!-- tijera -->
+      <g data-tijera class="calc__lift">
+        <rect x="80" y={BASE - 34} width="120" height="28" rx="5" fill="#b1211f" />
+        <circle cx="98" cy={BASE - 4} r="11" fill="#111" stroke="#3a3d43" stroke-width="3" />
+        <circle cx="182" cy={BASE - 4} r="11" fill="#111" stroke="#3a3d43" stroke-width="3" />
+        <g data-arms style={`transform-origin: 0 ${BASE - 34}px`}>
+          <path d={`M90 ${BASE - 34} L190 ${BASE - 134} M190 ${BASE - 34} L90 ${BASE - 134}`} stroke="#5c575d" stroke-width="7" stroke-linecap="round" />
+          <path d={`M90 ${BASE - 134} L190 ${BASE - 234} M190 ${BASE - 134} L90 ${BASE - 234}`} stroke="#5c575d" stroke-width="7" stroke-linecap="round" />
+        </g>
+        <g data-deck>
+          <rect x="74" y={BASE - 244} width="132" height="10" fill="#e2382f" />
+          <path d={`M78 ${BASE - 244} V${BASE - 276} M202 ${BASE - 244} V${BASE - 276} M78 ${BASE - 276} H202`} stroke="#e2382f" stroke-width="3" fill="none" />
+          <circle cx="140" cy={BASE - 290} r="7" fill="#f2b705" />
+          <rect x="133" y={BASE - 282} width="14" height="26" rx="5" fill="#f2b705" />
+        </g>
+      </g>
+
+      <!-- manlift -->
+      <g data-manlift class="calc__lift is-hidden">
+        <rect x="60" y={BASE - 36} width="140" height="30" rx="6" fill="#3a3d43" />
+        <circle cx="82" cy={BASE - 4} r="12" fill="#111" stroke="#3a3d43" stroke-width="3" />
+        <circle cx="178" cy={BASE - 4} r="12" fill="#111" stroke="#3a3d43" stroke-width="3" />
+        <circle cx="100" cy={BASE - 40} r="8" fill="#e2382f" />
+        <line data-boom x1="100" y1={BASE - 40} x2="215" y2={BASE - 210} stroke="#f2b705" stroke-width="10" stroke-linecap="round" />
+        <g data-basket>
+          <rect x="-26" y="-4" width="52" height="8" fill="#e2382f" />
+          <path d="M-24 -4 V-28 M24 -4 V-28 M-24 -28 H24" stroke="#e2382f" stroke-width="3" fill="none" />
+          <circle cx="0" cy="-42" r="7" fill="#f2b705" />
+          <rect x="-7" y="-34" width="14" height="26" rx="5" fill="#f2b705" />
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<script>
+  type Eq = { slug: string; nombre: string; altura: number; categoria: string; modelos: string };
+  const ESCALA = 17;
+  const BASE = 500;
+
+  document.querySelectorAll<HTMLElement>("[data-calc]").forEach((root) => {
+    const equipos: Eq[] = JSON.parse(root.dataset.equipos!);
+    const waBase = root.dataset.wa!;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const range = $<HTMLInputElement>("[data-range]");
+    const obst = $<HTMLInputElement>("[data-obst]");
+    const out = $<HTMLOutputElement>("[data-out]");
+    const target = $<SVGGElement>("[data-target]");
+    const tijera = $<SVGGElement>("[data-tijera]");
+    const manlift = $<SVGGElement>("[data-manlift]");
+    const arms = $<SVGGElement>("[data-arms]");
+    const deck = $<SVGGElement>("[data-deck]");
+    const boom = $<SVGLineElement>("[data-boom]");
+    const basket = $<SVGGElement>("[data-basket]");
+
+    const update = () => {
+      const h = Number(range.value);
+      const o = obst.checked;
+      const lista = equipos.filter((e) => (o ? e.categoria === "manlift" : true)).sort((a, b) => a.altura - b.altura);
+      const rec = lista.find((e) => e.altura >= h) ?? lista[lista.length - 1];
+
+      out.innerHTML = `${h}<small>m</small>`;
+      range.style.setProperty("--p", `${((h - 4) / 22) * 100}%`);
+      target.style.transform = `translateY(${-h * ESCALA}px)`;
+
+      // El operario llega a la altura del objetivo (≈ altura de plataforma + 2 m)
+      const plataforma = Math.max(h - 2, 1.5) * ESCALA;
+      const esManlift = rec.categoria === "manlift";
+      tijera.classList.toggle("is-hidden", esManlift);
+      manlift.classList.toggle("is-hidden", !esManlift);
+
+      // tijera: los brazos miden 200px a escala 1
+      arms.style.transform = `scaleY(${Math.max(plataforma - 34, 10) / 200})`;
+      deck.style.transform = `translateY(${200 - Math.max(plataforma - 34, 10)}px)`;
+
+      // manlift: brazo desde el pivote hasta la canastilla
+      const tx = o ? 228 : 200;
+      const ty = BASE - plataforma;
+      boom.setAttribute("x2", String(tx));
+      boom.setAttribute("y2", String(ty));
+      basket.setAttribute("transform", `translate(${tx} ${ty})`);
+
+      $("[data-nombre]").textContent = rec.nombre;
+      $("[data-modelos]").textContent = rec.modelos;
+      $<HTMLAnchorElement>("[data-ficha]").href = `/equipos/${rec.slug}/`;
+      $<HTMLAnchorElement>("[data-cotizar]").href =
+        `${waBase}?text=${encodeURIComponent(`Hola Gravitek, necesito trabajar a ${h} m${o ? " con obstáculos" : ""}. Me interesa: ${rec.nombre}.`)}`;
+    };
+    range.addEventListener("input", update);
+    obst.addEventListener("change", update);
+    update();
+  });
+</script>
+
+<style>
+  .calc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .calc__label {
+    display: block;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .calc__out {
+    display: block;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(4.5rem, 10vw, 7rem);
+    line-height: 1;
+    color: var(--yellow);
+    font-variant-numeric: tabular-nums;
+  }
+  .calc__out :global(small) {
+    font-size: 0.4em;
+    margin-left: 0.15em;
+    color: var(--muted);
+  }
+  input[type="range"] {
+    --p: 27%;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--yellow) var(--p), rgba(255, 255, 255, 0.12) var(--p));
+    margin-top: 0.8rem;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 5px solid var(--ink);
+    box-shadow: 0 0 0 2px var(--yellow);
+    cursor: grab;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 5px solid var(--ink);
+    box-shadow: 0 0 0 2px var(--yellow);
+  }
+  .calc__scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .calc__opts {
+    border: 0;
+    padding: 0;
+    margin: 1.5rem 0 0;
+  }
+  .calc__switch {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .calc__switch input {
+    position: absolute;
+    opacity: 0;
+  }
+  .calc__track {
+    flex-shrink: 0;
+    width: 48px;
+    height: 28px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.14);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .calc__track::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.3s var(--ease);
+  }
+  .calc__switch input:checked + .calc__track {
+    background: var(--red);
+  }
+  .calc__switch input:checked + .calc__track::after {
+    transform: translateX(20px);
+  }
+  .calc__switch input:focus-visible + .calc__track {
+    outline: 3px solid var(--yellow);
+    outline-offset: 2px;
+  }
+  .calc__result {
+    margin-top: 2rem;
+    padding: 1.4rem;
+    border-radius: var(--radius);
+    background: var(--steel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red-hot);
+    display: grid;
+    gap: 0.3rem;
+  }
+  .calc__tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red-hot);
+    font-weight: 700;
+  }
+  .calc__result strong {
+    font-family: var(--display);
+    font-size: 2rem;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .calc__models {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .calc__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+  }
+  .calc__visual svg {
+    width: 100%;
+    max-height: 620px;
+  }
+  .calc__target,
+  [data-arms],
+  [data-deck] {
+    transition: transform 0.6s var(--ease);
+  }
+  .calc__lift {
+    transition: opacity 0.4s;
+  }
+  .calc__lift.is-hidden {
+    opacity: 0;
+  }
+  .calc__ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ping 1.8s infinite;
+  }
+  @keyframes ping {
+    from {
+      transform: scale(0.6);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 900px) {
+    .calc {
+      grid-template-columns: 1fr;
+    }
+    .calc__visual {
+      order: -1;
+      max-width: 420px;
+      margin-inline: auto;
+      width: 100%;
+    }
+  }
+</style>

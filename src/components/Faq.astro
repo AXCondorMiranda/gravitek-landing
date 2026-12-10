@@ -1,0 +1,86 @@
+---
+import { FAQ } from "../data/site";
+interface Props {
+  items?: { p: string; r: string }[];
+}
+const { items = FAQ } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((f, i) => (
+      <details class="faq__item reveal" style={`--d:${i * 0.05}s`} name="faq">
+        <summary>
+          <span>{f.p}</span>
+          <i aria-hidden="true" />
+        </summary>
+        <p>{f.r}</p>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .faq__item {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: var(--radius);
+    background: #fff;
+    transition: border-color 0.3s;
+  }
+  .faq__item[open] {
+    border-color: var(--red);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary i {
+    position: relative;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--paper-2);
+    transition: background 0.3s, transform 0.4s var(--ease);
+  }
+  summary i::before,
+  summary i::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    background: var(--ink-text);
+    translate: -50% -50%;
+  }
+  summary i::after {
+    rotate: 90deg;
+  }
+  .faq__item[open] summary i {
+    background: var(--red);
+    transform: rotate(135deg);
+  }
+  .faq__item[open] summary i::before,
+  .faq__item[open] summary i::after {
+    background: #fff;
+  }
+  .faq__item p {
+    padding: 0 1.4rem 1.4rem;
+    color: var(--ink-muted);
+  }
+</style>

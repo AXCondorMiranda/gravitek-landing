@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Gallery from "../components/Gallery.astro";
+import VideoReel from "../components/VideoReel.astro";
+import { FOTOS, VIDEOS, TIPOS, type TipoProyecto } from "../data/proyectos";
+import hero from "../assets/proyectos/2026-08-16_brazo-telescopico_palacio-de-gobierno-contrapicado.jpeg";
+
+const tipos = Object.keys(TIPOS) as TipoProyecto[];
+const cuenta = (t: TipoProyecto) => FOTOS.filter((f) => f.tipo === t).length + VIDEOS.filter((v) => v.tipo === t).length;
+---
+
+<Base
+  title="Proyectos y Trabajos en Altura"
+  description="Galería de proyectos reales de Gravitek: plataformas tijera y manlift trabajando en centros históricos, naves industriales, retail y obra civil en Lima y provincia."
+  image={hero}
+>
+  <PageHero eyebrow="Proyectos" title="Nuestro trabajo <em>habla</em> desde arriba" lead={`${FOTOS.length} fotos y ${VIDEOS.length} videos reales de nuestros equipos en campo.`} image={hero} migas={[{ href: "/proyectos/", label: "Proyectos" }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="filtros" role="tablist" aria-label="Filtrar proyectos" data-filtros>
+        <button role="tab" aria-selected="true" data-f="all">Todo <small>{FOTOS.length + VIDEOS.length}</small></button>
+        {tipos.map((t) => (
+          <button role="tab" aria-selected="false" data-f={t}>{TIPOS[t]} <small>{cuenta(t)}</small></button>
+        ))}
+      </div>
+
+      <h2 class="sub">Videos</h2>
+      <VideoReel videos={VIDEOS} layout="grilla" />
+
+      <h2 class="sub">Fotos</h2>
+      <Gallery fotos={FOTOS} />
+    </div>
+  </section>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-filtros]")!;
+  bar.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>("button[data-f]");
+    if (!b) return;
+    bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    const f = b.dataset.f;
+    document.querySelectorAll<HTMLElement>(".gal__item[data-tipo], .reel__item[data-tipo]").forEach((el) => {
+      el.hidden = f !== "all" && el.dataset.tipo !== f;
+    });
+  });
+</script>
+
+<style>
+  .filtros {
+    position: sticky;
+    top: 86px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 999px;
+    background: rgba(29, 31, 35, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    width: fit-content;
+    margin-bottom: 1rem;
+  }
+  .filtros button {
+    border: 0;
+    background: none;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: 0.3s;
+  }
+  .filtros button small {
+    opacity: 0.6;
+    margin-left: 0.2rem;
+  }
+  .filtros button[aria-selected="true"] {
+    background: var(--red);
+    color: #fff;
+  }
+  .sub {
+    font-size: 2rem;
+    margin: 3rem 0 1.4rem;
+  }
+  :global(.reel__item[hidden]) {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .filtros {
+      border-radius: var(--radius);
+      position: static;
+    }
+  }
+</style>

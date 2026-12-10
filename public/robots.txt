@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.gravitek-rentals.com/sitemap-index.xml

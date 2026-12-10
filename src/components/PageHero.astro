@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  image?: ImageMetadata;
+  migas?: { href: string; label: string }[];
+}
+const { eyebrow, title, lead, image, migas = [] } = Astro.props;
+---
+
+<section class="ph blueprint">
+  {image && <Image src={image} alt="" class="ph__bg" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />}
+  <div class="ph__shade"></div>
+  <div class="container ph__in">
+    {
+      migas.length > 0 && (
+        <nav class="ph__migas" aria-label="Ruta">
+          <a href="/">Inicio</a>
+          {migas.map((m) => (
+            <>
+              <span>/</span>
+              <a href={m.href}>{m.label}</a>
+            </>
+          ))}
+        </nav>
+      )
+    }
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 set:html={title} />
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .ph {
+    position: relative;
+    padding: clamp(9rem, 18vw, 12rem) 0 clamp(4rem, 8vw, 6rem);
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .ph :global(.ph__bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    animation: zoom 18s ease-out both;
+  }
+  .ph__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--ink) 15%, rgba(12, 13, 15, 0.6) 60%, rgba(12, 13, 15, 0.3)),
+      linear-gradient(0deg, var(--ink), transparent 50%);
+  }
+  .ph__in {
+    position: relative;
+  }
+  .ph h1 {
+    max-width: 14ch;
+    animation: up 1s var(--ease) both;
+  }
+  .ph h1 :global(em) {
+    font-style: normal;
+    color: var(--red-hot);
+  }
+  .ph .lead {
+    animation: up 1s 0.15s var(--ease) both;
+  }
+  .ph__migas {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .ph__migas a:hover {
+    color: var(--text);
+  }
+  @keyframes up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+  @keyframes zoom {
+    from {
+      transform: scale(1.12);
+    }
+  }
+</style>

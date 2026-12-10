@@ -1,0 +1,172 @@
+---
+import "../styles/global.css";
+import { getImage } from "astro:assets";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import { SITE, wa } from "../data/site";
+import ogDefault from "../assets/proyectos/2026-08-16_brazo-telescopico_palacio-de-gobierno.jpeg";
+import favicon from "../assets/marca/favicon.png";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: ImageMetadata;
+  jsonLd?: Record<string, unknown>[];
+}
+const { title, description = SITE.descripcion, image = ogDefault, jsonLd = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title.includes("Gravitek") ? title : `${title} | Gravitek`;
+const og = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const icon = await getImage({ src: favicon, width: 180, height: 180, format: "png" });
+
+const negocio = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${SITE.url}/#empresa`,
+  name: SITE.nombre,
+  description: SITE.descripcion,
+  url: SITE.url,
+  telephone: SITE.telefonoIntl,
+  email: SITE.email,
+  image: new URL(og.src, SITE.url).href,
+  address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
+  areaServed: ["Lima", "Perú"],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0c0d0f" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href={icon.src} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={SITE.nombre} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, SITE.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify([negocio, ...jsonLd])} />
+
+    <!-- Google Ads (gtag.js) -->
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.googleAds}`}></script>
+    <script is:inline define:vars={{ id: SITE.googleAds }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", id);
+    </script>
+  </head>
+  <body>
+    <a class="sr-only" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+
+    <a href={wa("Hola Gravitek, quiero cotizar un equipo.")} class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp">
+      <span class="wa-float__tip">¿Cotizamos tu equipo?</span>
+      <Icon name="whatsapp" />
+    </a>
+
+    <script is:inline define:vars={{ conversion: SITE.conversion }}>
+      // Conversión de Google Ads en cada clic a WhatsApp (delegado: sirve para enlaces creados después)
+      document.addEventListener("click", (e) => {
+        const a = e.target instanceof Element && e.target.closest('a[href*="wa.me"]');
+        if (a && typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: conversion });
+      });
+    </script>
+    <script>
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      );
+      document.querySelectorAll(".reveal, [data-animate]").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
+
+<style>
+  .wa-float {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 60;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #25d366;
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s var(--ease);
+  }
+  .wa-float::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #25d366;
+    animation: pulso 2.4s infinite;
+  }
+  .wa-float :global(svg) {
+    width: 30px;
+    height: 30px;
+  }
+  .wa-float:hover {
+    transform: scale(1.08);
+  }
+  .wa-float__tip {
+    position: absolute;
+    right: 72px;
+    white-space: nowrap;
+    background: #fff;
+    color: var(--ink-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateX(8px);
+    transition: 0.3s var(--ease);
+    pointer-events: none;
+  }
+  .wa-float:hover .wa-float__tip {
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes pulso {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+</style>

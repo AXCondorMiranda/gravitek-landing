@@ -1,0 +1,39 @@
+---
+import raw from "../assets/marca/gravitek-logo.svg?raw";
+
+interface Props {
+  tono?: "claro" | "oscuro";
+  class?: string;
+}
+const { tono = "claro", class: clase = "" } = Astro.props;
+// El SVG original trae su propia hoja de estilos con .cls-1 (gris) y .cls-2 (rojo).
+const svg = raw
+  .replace(/<\?xml[^>]*>/, "")
+  .replace(/<style>[\s\S]*?<\/style>/, "")
+  .replace("<svg ", '<svg role="img" aria-label="Gravitek" ');
+---
+
+<span class:list={["logo", `logo--${tono}`, clase]} set:html={svg} />
+
+<style>
+  .logo {
+    display: inline-block;
+    line-height: 0;
+  }
+  .logo :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .logo :global(.cls-2) {
+    fill: var(--red-hot);
+  }
+  .logo--claro :global(.cls-1) {
+    fill: #f2f1ee;
+  }
+  .logo--oscuro :global(.cls-1) {
+    fill: #5c575d;
+  }
+  .logo--oscuro :global(.cls-2) {
+    fill: #b1211f;
+  }
+</style>

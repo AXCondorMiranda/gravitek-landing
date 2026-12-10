@@ -1,0 +1,125 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import EquipoCard from "../components/EquipoCard.astro";
+import HeightCalculator from "../components/HeightCalculator.astro";
+import Icon from "../components/Icon.astro";
+import { EQUIPOS, CATEGORIAS, type Categoria } from "../data/equipos";
+import { wa } from "../data/site";
+import hero from "../assets/proyectos/2026-08-16_plataformas-tijera_genie_nave-industrial.jpeg";
+
+const cats = Object.keys(CATEGORIAS) as Categoria[];
+const incluye = [
+  { icon: "shield" as const, t: "Equipo certificado", d: "Revisado, con documentación técnica y checklist de seguridad." },
+  { icon: "truck" as const, t: "Transporte a obra", d: "Coordinamos entrega y retiro en Lima y provincia." },
+  { icon: "wrench" as const, t: "Mantenimiento incluido", d: "Mantenimiento preventivo durante todo el alquiler." },
+  { icon: "clock" as const, t: "Desde 1 día", d: "Tarifas preferenciales por semana o por mes." },
+];
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: EQUIPOS.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: `https://www.gravitek-rentals.com/equipos/${e.slug}/`, name: e.nombre })),
+};
+---
+
+<Base
+  title="Alquiler de Plataformas Tijera y Manlift en Lima"
+  description="Alquiler de plataformas tijera de 8 a 18 m y manlift de 16 a 26 m en Lima y provincia. Marcas JLG, Genie, Haulotte y Skyjack. Desde 1 día, con transporte y soporte técnico."
+  image={hero}
+  jsonLd={[itemList]}
+>
+  <PageHero eyebrow="Alquiler" title="Alquiler de <em>plataformas</em> elevadoras" lead="Tijeras eléctricas y diésel, manlift articulados y telescópicos de 8 a 26 metros. Por día, semana o mes." image={hero} migas={[{ href: "/alquiler/", label: "Alquiler" }]}>
+    <a href={wa("Hola Gravitek, quiero cotizar un alquiler.")} target="_blank" rel="noopener noreferrer" class="btn btn--lg" style="margin-top:2rem"><Icon name="whatsapp" /> Cotizar alquiler</a>
+  </PageHero>
+
+  <section class="inc">
+    <div class="container inc__grid">
+      {incluye.map((x, i) => (
+        <div class="inc__item reveal" style={`--d:${i * 0.07}s`}>
+          <Icon name={x.icon} />
+          <div><strong>{x.t}</strong><p>{x.d}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {
+    cats.map((c, ci) => (
+      <section class:list={["section", ci % 2 === 1 && "section--carbon"]} id={c}>
+        <div class="container">
+          <div class="section-head section-head--split">
+            <div>
+              <span class="eyebrow">{EQUIPOS.filter((e) => e.categoria === c).length} alturas disponibles</span>
+              <h2>{CATEGORIAS[c].nombre}</h2>
+            </div>
+            <p class="lead">{CATEGORIAS[c].descripcion}</p>
+          </div>
+          <div class="grid">
+            {EQUIPOS.filter((e) => e.categoria === c).map((e, i) => <EquipoCard equipo={e} delay={(i % 3) * 0.08} />)}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section blueprint">
+    <div class="container">
+      <HeightCalculator />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .inc {
+    border-bottom: 1px solid var(--line);
+    background: var(--carbon);
+  }
+  .inc__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .inc__item {
+    display: flex;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  .inc__item:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .inc__item :global(svg) {
+    width: 30px;
+    flex-shrink: 0;
+    color: var(--red-hot);
+  }
+  .inc__item p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  @media (max-width: 960px) {
+    .inc__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .inc__item:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+  @media (max-width: 560px) {
+    .inc__grid {
+      grid-template-columns: 1fr;
+    }
+    .inc__item {
+      border-left: 0;
+      padding: 1.2rem 0;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

@@ -1,0 +1,206 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { VENTA } from "../data/equipos";
+import { wa } from "../data/site";
+import hero from "../assets/proyectos/2026-08-16_plataforma-tijera_haulotte-compact8_patio.jpeg";
+
+const garantias = [
+  { icon: "gear" as const, t: "Revisión técnica", d: "Cada equipo pasa una inspección completa antes de la venta." },
+  { icon: "check" as const, t: "Operativo", d: "Lo probamos frente a ti: sube, baja y funciona." },
+  { icon: "wrench" as const, t: "Postventa", d: "Mantenimiento y repuestos con nuestro equipo técnico." },
+  { icon: "truck" as const, t: "Entrega", d: "Lo llevamos a tu almacén u obra en Lima y provincia." },
+];
+---
+
+<Base
+  title="Venta de Plataformas Elevadoras y Manlift en Lima"
+  description="Venta de plataformas tijera y manlift revisados y operativos en Lima: Skyjack, Genie, JLG y Haulotte. Consulta precio y disponibilidad por WhatsApp."
+  image={hero}
+>
+  <PageHero eyebrow="Venta de equipos" title="Equipos <em>en venta</em>, listos para trabajar" lead="Plataformas tijera y manlift revisados, operativos y con respaldo técnico de Gravitek." image={hero} migas={[{ href: "/venta/", label: "Venta" }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="lista">
+        {
+          VENTA.map((v, i) => (
+            <article class="item reveal" style={`--d:${(i % 2) * 0.08}s`}>
+              <div class="item__img">
+                <Image src={v.imagen} alt={`${v.nombre} en venta`} widths={[400, 700]} sizes="(max-width: 800px) 92vw, 280px" loading="lazy" />
+                <span class="item__badge">En venta</span>
+              </div>
+              <div class="item__body">
+                <h2>{v.nombre}</h2>
+                <dl>
+                  <div><dt>Marcas</dt><dd>{v.marcas}</dd></div>
+                  {v.modelos && <div><dt>Modelos</dt><dd>{v.modelos}</dd></div>}
+                  <div><dt>Altura de trabajo</dt><dd>{v.altura} m</dd></div>
+                  <div><dt>Energía</dt><dd>{v.energia}</dd></div>
+                  <div><dt>Estado</dt><dd>{v.estado}</dd></div>
+                </dl>
+                <div class="item__foot">
+                  <span class="item__price">Consultar precio</span>
+                  <a href={wa(`Hola Gravitek, quiero información sobre ${v.nombre} en venta.`)} target="_blank" rel="noopener noreferrer" class="btn"><Icon name="whatsapp" /> Consultar</a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--carbon">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Compra con respaldo</span>
+        <h2>Por qué comprar <span class="red">en Gravitek</span></h2>
+      </div>
+      <div class="gar">
+        {garantias.map((g, i) => (
+          <div class="gar__item reveal" style={`--d:${i * 0.07}s`}>
+            <span><Icon name={g.icon} /></span>
+            <h3>{g.t}</h3>
+            <p>{g.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: var(--steel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .item__img {
+    position: relative;
+    background: #fff;
+    min-height: 300px;
+  }
+  .item__img :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .item__badge {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+  .item__body {
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .item__body h2 {
+    font-size: 1.9rem;
+  }
+  .item dl {
+    margin: 1rem 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .item dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9rem;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 0.45rem;
+  }
+  .item dt {
+    color: var(--muted);
+  }
+  .item dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+  .item__foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .item__price {
+    font-family: var(--display);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    color: var(--yellow);
+  }
+  .gar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .gar__item {
+    padding: 1.8rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--steel);
+  }
+  .gar__item span {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--red);
+    margin-bottom: 1.2rem;
+  }
+  .gar__item :global(svg) {
+    width: 26px;
+  }
+  .gar__item h3 {
+    margin-bottom: 0.4rem;
+  }
+  .gar__item p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 1100px) {
+    .lista {
+      grid-template-columns: 1fr;
+    }
+    .gar {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 620px) {
+    .item {
+      grid-template-columns: 1fr;
+    }
+    .item__img {
+      min-height: 240px;
+    }
+    .gar {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

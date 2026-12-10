@@ -1,0 +1,325 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import EquipoCard from "../../components/EquipoCard.astro";
+import { EQUIPOS, CATEGORIAS, type Equipo } from "../../data/equipos";
+import { FOTOS } from "../../data/proyectos";
+import { SITE, wa } from "../../data/site";
+
+export function getStaticPaths() {
+  return EQUIPOS.map((equipo) => ({ params: { slug: equipo.slug }, props: { equipo } }));
+}
+interface Props {
+  equipo: Equipo;
+}
+const { equipo: e } = Astro.props;
+const cat = CATEGORIAS[e.categoria];
+const relacionados = EQUIPOS.filter((x) => x.slug !== e.slug)
+  .sort((a, b) => Math.abs(a.altura - e.altura) - Math.abs(b.altura - e.altura))
+  .slice(0, 3);
+const enObra = FOTOS.filter((f) => f.tipo === e.categoria).slice(0, 3);
+const specs = [
+  { k: "Altura de trabajo", v: `${e.altura} m` },
+  { k: "Tipo", v: cat.corto === "Tijera" ? "Plataforma tijera" : "Brazo articulado / telescópico" },
+  { k: "Modelos", v: e.modelos },
+  { k: "Energía", v: e.energia },
+  { k: "Uso recomendado", v: e.uso },
+  { k: "Alquiler mínimo", v: "1 día" },
+];
+const producto = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `Alquiler de ${e.nombre}`,
+  serviceType: `Alquiler de ${cat.nombre.toLowerCase()}`,
+  description: e.resumen,
+  provider: { "@id": `${SITE.url}/#empresa` },
+  areaServed: [{ "@type": "City", name: "Lima" }, { "@type": "Country", name: "Perú" }],
+};
+---
+
+<Base
+  title={`Alquiler de ${e.nombre} en Lima`}
+  description={`${e.nombre} en alquiler y venta: ${e.modelos}. ${e.energia}, ${e.uso.toLowerCase()}. Entrega inmediata en Lima y provincia con soporte técnico.`}
+  image={e.imagen}
+  jsonLd={[producto]}
+>
+  <section class="ficha blueprint">
+    <div class="container ficha__in">
+      <div class="ficha__copy">
+        <nav class="migas" aria-label="Ruta">
+          <a href="/">Inicio</a><span>/</span><a href="/alquiler/">Alquiler</a><span>/</span><span>{e.nombre}</span>
+        </nav>
+        <span class="eyebrow">{cat.nombre}</span>
+        <h1>{e.nombre}</h1>
+        <p class="lead">{e.resumen}</p>
+
+        <dl class="specs">
+          {specs.map((s) => (
+            <div>
+              <dt>{s.k}</dt>
+              <dd>{s.v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="ficha__btns">
+          <a href={wa(`Hola Gravitek, quiero cotizar el alquiler de: ${e.nombre}.`)} target="_blank" rel="noopener noreferrer" class="btn btn--lg"><Icon name="whatsapp" /> Cotizar alquiler</a>
+          <a href={wa(`Hola Gravitek, me interesa comprar: ${e.nombre}.`)} target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--lg">Consultar venta</a>
+        </div>
+      </div>
+
+      <div class="ficha__media">
+        <div class="ficha__img">
+          <Image src={e.imagen} alt={e.nombre} widths={[500, 800, 1100]} sizes="(max-width: 960px) 92vw, 560px" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="ficha__meter" aria-hidden="true">
+          <span class="ficha__bar" style={`--h:${(e.altura / 26) * 100}%`}></span>
+          <b>{e.altura}<small>m</small></b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--carbon">
+    <div class="container ideal">
+      <div>
+        <span class="eyebrow">Aplicaciones</span>
+        <h2>Ideal para</h2>
+      </div>
+      <ul>
+        {e.idealPara.map((x, i) => (
+          <li class="reveal" style={`--d:${i * 0.06}s`}><Icon name="check" />{x}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {
+    enObra.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head section-head--split">
+            <div>
+              <span class="eyebrow">En obra</span>
+              <h2>{cat.nombre} trabajando</h2>
+            </div>
+            <a href="/proyectos/" class="btn btn--ghost" style="justify-self:start">Ver proyectos <Icon name="arrow" /></a>
+          </div>
+          <div class="obra">
+            {enObra.map((f) => (
+              <figure class="reveal">
+                <Image src={f.imagen} alt={f.titulo} widths={[400, 700]} sizes="(max-width: 700px) 92vw, 33vw" loading="lazy" />
+                <figcaption>{f.titulo}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section section--carbon">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">También te puede servir</span>
+        <h2>Equipos similares</h2>
+      </div>
+      <div class="rel">
+        {relacionados.map((r, i) => <EquipoCard equipo={r} delay={i * 0.08} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ficha {
+    padding: clamp(8rem, 14vw, 10rem) 0 clamp(4rem, 8vw, 6rem);
+  }
+  .ficha__in {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .migas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .migas a:hover {
+    color: var(--text);
+  }
+  .ficha h1 {
+    font-size: clamp(3rem, 7vw, 5.6rem);
+  }
+  .specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin: 2rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .specs div {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .specs div:nth-child(odd) {
+    padding-right: 1rem;
+  }
+  .specs dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .specs dd {
+    margin: 0.2rem 0 0;
+    font-weight: 600;
+  }
+  .ficha__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .ficha__media {
+    display: grid;
+    grid-template-columns: 1fr 70px;
+    gap: 1.2rem;
+    align-items: stretch;
+  }
+  .ficha__img {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #fff;
+    aspect-ratio: 4 / 5;
+    animation: fade 1s var(--ease) both;
+  }
+  .ficha__img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ficha__meter {
+    position: relative;
+    border-radius: 999px;
+    background: var(--steel);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .ficha__bar {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--h);
+    background: linear-gradient(0deg, var(--red), var(--red-hot));
+    animation: fill 1.6s 0.3s var(--ease) both;
+  }
+  .ficha__meter b {
+    position: relative;
+    margin-top: 1rem;
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+  }
+  .ficha__meter small {
+    display: block;
+    font-size: 0.9rem;
+  }
+  @keyframes fill {
+    from {
+      height: 0;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  .ideal {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .ideal ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .ideal li {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 1.2rem 1.3rem;
+    border-radius: var(--radius);
+    background: var(--steel);
+    border: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .ideal li :global(svg) {
+    width: 22px;
+    color: var(--red-hot);
+    flex-shrink: 0;
+  }
+  .obra {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .obra figure {
+    margin: 0;
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+  }
+  .obra :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .obra figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2.5rem 1rem 1rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .rel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  @media (max-width: 960px) {
+    .ficha__in,
+    .ideal {
+      grid-template-columns: 1fr;
+    }
+    .rel {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .ideal ul,
+    .obra {
+      grid-template-columns: 1fr;
+    }
+    .ficha__media {
+      grid-template-columns: 1fr 54px;
+    }
+  }
+</style>

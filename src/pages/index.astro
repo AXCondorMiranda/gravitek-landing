@@ -1,0 +1,761 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import LiftScene from "../components/LiftScene.astro";
+import EquipoCard from "../components/EquipoCard.astro";
+import HeightCalculator from "../components/HeightCalculator.astro";
+import VideoReel from "../components/VideoReel.astro";
+import Faq from "../components/Faq.astro";
+import { SITE, TESTIMONIOS, FAQ, wa } from "../data/site";
+import { EQUIPOS } from "../data/equipos";
+import { FOTOS, VIDEOS } from "../data/proyectos";
+import fAlquiler from "../assets/proyectos/2026-08-16_plataformas-tijera_genie_nave-industrial.jpeg";
+import fVenta from "../assets/proyectos/2026-08-16_plataforma-tijera_haulotte-compact8_patio.jpeg";
+import fMant from "../assets/fondos/bg-soporte-tecnico.webp";
+import fTransp from "../assets/fondos/bg-transporte-entrega.webp";
+
+const marcas = ["JLG", "Genie", "Haulotte", "Skyjack", "Zoomlion"];
+const servicios = [
+  { href: "/alquiler/", titulo: "Alquiler", texto: "Tijeras y manlift de 8 a 26 m por día, semana o mes.", img: fAlquiler, icon: "clock" as const },
+  { href: "/venta/", titulo: "Venta", texto: "Equipos revisados, operativos y listos para trabajar.", img: fVenta, icon: "tag" as const },
+  { href: "/mantenimiento/", titulo: "Mantenimiento", texto: "Preventivo y correctivo en taller o en tu obra.", img: fMant, icon: "wrench" as const },
+  { href: "/proyectos/", titulo: "Transporte", texto: "Entrega y retiro con flota propia en Lima y provincia.", img: fTransp, icon: "truck" as const },
+];
+const destacadas = FOTOS.filter((f) => f.destacada).slice(0, 6);
+const pasos = [
+  { t: "Cotiza", d: "Escríbenos por WhatsApp con la altura y el lugar de trabajo. Respondemos en minutos." },
+  { t: "Coordinamos", d: "Programamos el transporte y la puesta en marcha del equipo en tu obra." },
+  { t: "Trabaja seguro", d: "Equipo certificado, checklist de seguridad y soporte técnico durante todo el servicio." },
+  { t: "Retiro o renovación", d: "Retiramos el equipo o extendemos el alquiler según avance tu proyecto." },
+];
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })),
+};
+---
+
+<Base title="Alquiler de Plataformas Elevadoras y Manlift en Lima | Gravitek" jsonLd={[faqLd]}>
+  <!-- HERO -->
+  <section class="hero blueprint">
+    <div class="container hero__in">
+      <div class="hero__copy">
+        <span class="eyebrow hero__eyebrow">Plataformas elevadoras · Lima y provincia</span>
+        <h1 class="hero__title">
+          <span class="ln"><span>Elevamos</span></span>
+          <span class="ln"><span>tu obra</span></span>
+          <span class="ln"><span class="red">al siguiente</span></span>
+          <span class="ln"><span class="outline-text">nivel.</span></span>
+        </h1>
+        <p class="lead hero__lead">
+          Alquiler, venta y mantenimiento de plataformas tijera y manlift de 8 a 26 metros. Entrega inmediata en obra, equipos certificados y soporte técnico 24/7.
+        </p>
+        <div class="hero__btns">
+          <a href={wa("Hola Gravitek, quiero cotizar un equipo.")} target="_blank" rel="noopener noreferrer" class="btn btn--lg"><Icon name="whatsapp" /> Cotizar por WhatsApp</a>
+          <a href="/alquiler/" class="btn btn--ghost btn--lg">Ver flota <Icon name="arrow" /></a>
+        </div>
+        <ul class="hero__checks">
+          <li><Icon name="truck" /> Entrega rápida</li>
+          <li><Icon name="shield" /> Equipos certificados</li>
+          <li><Icon name="clock" /> Soporte 24/7</li>
+        </ul>
+      </div>
+      <div class="hero__art">
+        <LiftScene />
+      </div>
+    </div>
+
+    <div class="marquee" aria-label="Marcas con las que trabajamos">
+      <div class="marquee__track">
+        {[...marcas, ...marcas, ...marcas, ...marcas].map((m) => (
+          <span>{m}<i aria-hidden="true">✦</i></span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CIFRAS -->
+  <section class="stats">
+    <div class="container stats__grid">
+      <div class="stat reveal"><b><span data-count="26">26</span>m</b><span>Altura máxima de trabajo</span></div>
+      <div class="stat reveal" style="--d:.08s"><b data-count="9">9</b><span>Alturas disponibles en flota</span></div>
+      <div class="stat reveal" style="--d:.16s"><b>24/7</b><span>Soporte técnico</span></div>
+      <div class="stat reveal" style="--d:.24s"><b data-count="5">5</b><span>Marcas líderes: JLG, Genie, Haulotte, Skyjack, Zoomlion</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Qué hacemos</span>
+          <h2>Una solución completa<br />para <span class="red">trabajos en altura</span></h2>
+        </div>
+        <p class="lead">Desde la cotización hasta el retiro del equipo: alquiler, venta, transporte y mantenimiento con un solo proveedor.</p>
+      </div>
+      <div class="serv">
+        {
+          servicios.map((s, i) => (
+            <a href={s.href} class="serv__card reveal" style={`--d:${i * 0.08}s`}>
+              <Image src={s.img} alt="" widths={[400, 700]} sizes="(max-width: 700px) 92vw, 300px" loading="lazy" />
+              <span class="serv__shade" />
+              <span class="serv__num">0{i + 1}</span>
+              <span class="serv__body">
+                <span class="serv__icon"><Icon name={s.icon} /></span>
+                <h3>{s.titulo}</h3>
+                <p>{s.texto}</p>
+                <span class="serv__go">Ver más <Icon name="arrow" /></span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOTA -->
+  <section class="section section--carbon">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Nuestra flota</span>
+          <h2>Equipos listos<br /><span class="red">para tu obra</span></h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filtrar equipos" data-tabs>
+          <button role="tab" aria-selected="true" data-f="all">Todos</button>
+          <button role="tab" aria-selected="false" data-f="tijera">Tijera</button>
+          <button role="tab" aria-selected="false" data-f="manlift">Manlift</button>
+        </div>
+      </div>
+      <div class="flota" data-flota>
+        {EQUIPOS.map((e, i) => <EquipoCard equipo={e} delay={(i % 3) * 0.08} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="section blueprint">
+    <div class="container">
+      <HeightCalculator />
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="section section--carbon">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">En acción</span>
+          <h2>Así trabajamos<br /><span class="red">en campo</span></h2>
+        </div>
+        <p class="lead">Videos reales de nuestros equipos operando, cargando y llegando a obra. Pasa el cursor o toca para reproducir.</p>
+      </div>
+      <VideoReel videos={VIDEOS.slice(0, 8)} />
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Proyectos</span>
+          <h2>Donde otros no llegan,<br /><span class="red">nosotros subimos</span></h2>
+        </div>
+        <div>
+          <p class="lead">Centros históricos, naves industriales, retail, entretenimiento y obra civil. De día o de noche.</p>
+          <a href="/proyectos/" class="btn btn--ghost" style="margin-top:1.5rem">Ver todos los proyectos <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="bento">
+        {
+          destacadas.map((f, i) => (
+            <a href="/proyectos/" class={`bento__item bento__item--${i + 1} reveal`} style={`--d:${(i % 3) * 0.08}s`}>
+              <Image src={f.imagen} alt={f.titulo} widths={[400, 800, 1200]} sizes="(max-width: 800px) 92vw, 45vw" loading="lazy" />
+              <span class="bento__cap">
+                <small>{f.lugar}</small>
+                {f.titulo}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section section--carbon">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>De tu mensaje <span class="red">a la altura</span><br />en 4 pasos</h2>
+      </div>
+      <ol class="steps" data-animate>
+        <svg class="steps__line" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="2" x2="1000" y2="2" /></svg>
+        {
+          pasos.map((p, i) => (
+            <li class="steps__item" style={`--d:${0.3 + i * 0.25}s`}>
+              <span class="steps__n">0{i + 1}</span>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS + FAQ -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Clientes</span>
+        <h2>Empresas que <span class="red">confían</span> en nosotros</h2>
+      </div>
+      <div class="testi">
+        {
+          TESTIMONIOS.map((t, i) => (
+            <figure class="testi__card reveal" style={`--d:${i * 0.1}s`}>
+              <span class="testi__q" aria-hidden="true">“</span>
+              <blockquote>{t.texto}</blockquote>
+              <figcaption>
+                <strong>{t.cliente}</strong>
+                <span>{t.proyecto}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="faq-wrap">
+        <div>
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2>Resolvemos<br />tus dudas</h2>
+          <p class="lead">¿No encuentras tu respuesta? Escríbenos y te atendemos al instante.</p>
+          <a href={wa("Hola Gravitek, tengo una consulta.")} target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:1.5rem"><Icon name="whatsapp" /> Hacer una consulta</a>
+        </div>
+        <Faq />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Filtro de flota
+  const tabs = document.querySelector<HTMLElement>("[data-tabs]");
+  tabs?.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>("button[data-f]");
+    if (!b) return;
+    tabs.querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    const f = b.dataset.f;
+    document.querySelectorAll<HTMLElement>("[data-flota] [data-cat]").forEach((c) => {
+      c.hidden = f !== "all" && c.dataset.cat !== f;
+    });
+  });
+
+  // Contadores
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target as HTMLElement;
+      const fin = Number(el.dataset.count);
+      io.unobserve(el);
+      if (reduce) return;
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min((t - t0) / 1400, 1);
+        el.textContent = String(Math.round(fin * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => io.observe(el));
+</script>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    padding-top: 110px;
+    overflow: hidden;
+    background-color: var(--ink);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, transparent 30%, var(--ink) 75%);
+    pointer-events: none;
+  }
+  .hero__in {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    min-height: calc(100svh - 190px);
+    padding-bottom: 2rem;
+  }
+  .hero__title {
+    font-size: clamp(3.2rem, min(7.4vw, 11.5vh), 7.2rem);
+  }
+  .ln {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+  }
+  .ln > span {
+    display: inline-block;
+    animation: rise 1s var(--ease) both;
+  }
+  .ln:nth-child(2) > span { animation-delay: 0.1s; }
+  .ln:nth-child(3) > span { animation-delay: 0.2s; }
+  .ln:nth-child(4) > span { animation-delay: 0.3s; }
+  .hero__eyebrow,
+  .hero__lead,
+  .hero__btns,
+  .hero__checks {
+    animation: fade 1s var(--ease) both;
+  }
+  .hero__lead { animation-delay: 0.45s; }
+  .hero__btns { animation-delay: 0.55s; }
+  .hero__checks { animation-delay: 0.65s; }
+  .hero__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .hero__checks {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .hero__checks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .hero__checks :global(svg) {
+    width: 18px;
+    color: var(--red-hot);
+  }
+  .hero__art {
+    animation: fade 1.2s 0.3s var(--ease) both;
+  }
+  @keyframes rise {
+    from { transform: translateY(105%); }
+  }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+  }
+
+  .marquee {
+    position: relative;
+    z-index: 1;
+    border-block: 1px solid var(--line);
+    overflow: hidden;
+    padding-block: 1.1rem;
+    background: rgba(12, 13, 15, 0.6);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee span {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  .marquee i {
+    color: var(--red-hot);
+    font-style: normal;
+    font-size: 1rem;
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  /* CIFRAS */
+  .stats {
+    background: var(--red);
+  }
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat {
+    padding: 2.2rem 1.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .stat:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .stat b {
+    display: block;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat > span {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* SERVICIOS */
+  .serv {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .serv__card {
+    position: relative;
+    min-height: 460px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    border: 1px solid var(--line);
+  }
+  .serv__card :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.6);
+    transition: transform 1s var(--ease), filter 0.6s;
+  }
+  .serv__card:hover :global(img) {
+    transform: scale(1.08);
+    filter: none;
+  }
+  .serv__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(12, 13, 15, 0.2), rgba(12, 13, 15, 0.95) 75%);
+    transition: background 0.5s;
+  }
+  .serv__card:hover .serv__shade {
+    background: linear-gradient(180deg, rgba(177, 33, 31, 0.15), rgba(12, 13, 15, 0.95) 75%);
+  }
+  .serv__num {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.4rem;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .serv__body {
+    position: relative;
+    padding: 1.6rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .serv__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    margin-bottom: 0.4rem;
+  }
+  .serv__icon :global(svg) {
+    width: 24px;
+  }
+  .serv__body h3 {
+    font-size: 2.2rem;
+  }
+  .serv__body p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .serv__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+  }
+  .serv__go :global(svg) {
+    width: 16px;
+    transition: transform 0.3s;
+  }
+  .serv__card:hover .serv__go :global(svg) {
+    transform: translateX(5px);
+  }
+
+  /* FLOTA */
+  .tabs {
+    display: inline-flex;
+    justify-self: end;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: var(--steel);
+    border: 1px solid var(--line);
+  }
+  .tabs button {
+    border: 0;
+    background: none;
+    padding: 0.65rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: 0.3s;
+  }
+  .tabs button[aria-selected="true"] {
+    background: var(--red);
+    color: #fff;
+  }
+  .flota {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .flota :global([hidden]) {
+    display: none;
+  }
+
+  /* BENTO */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 240px;
+    grid-auto-flow: dense;
+    gap: 1rem;
+  }
+  .bento__item {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .bento__item--1 { grid-column: span 2; grid-row: span 2; }
+  .bento__item--4 { grid-row: span 2; }
+  .bento__item--5 { grid-column: span 2; }
+  .bento__item--6 { grid-row: span 2; }
+  .bento__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s var(--ease);
+  }
+  .bento__item:hover :global(img) {
+    transform: scale(1.06);
+  }
+  .bento__cap {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 3rem 1.2rem 1.1rem;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.85));
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .bento__cap small {
+    display: block;
+    font-family: var(--body);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--yellow);
+    margin-bottom: 0.2rem;
+  }
+
+  /* PROCESO */
+  .steps {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .steps__line {
+    position: absolute;
+    top: 34px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    overflow: visible;
+  }
+  .steps__line line {
+    stroke: var(--red-hot);
+    stroke-width: 3;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    transition: stroke-dashoffset 1.6s var(--ease) 0.2s;
+  }
+  .steps.is-in .steps__line line {
+    stroke-dashoffset: 0;
+  }
+  .steps__item {
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.8s var(--ease) var(--d);
+  }
+  .steps.is-in .steps__item {
+    opacity: 1;
+    transform: none;
+  }
+  .steps__n {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 3px solid var(--red-hot);
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-bottom: 1.4rem;
+  }
+  .steps__item h3 {
+    font-size: 1.9rem;
+    margin-bottom: 0.5rem;
+  }
+  .steps__item p {
+    color: var(--muted);
+  }
+
+  /* TESTIMONIOS */
+  .testi {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .testi__card {
+    margin: 0;
+    padding: 2.4rem;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    position: relative;
+  }
+  .testi__q {
+    position: absolute;
+    top: -0.1rem;
+    right: 1.6rem;
+    font-family: Georgia, serif;
+    font-size: 7rem;
+    line-height: 1;
+    color: var(--red);
+    opacity: 0.2;
+  }
+  .testi__card blockquote {
+    margin: 0 0 1.6rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .testi__card figcaption {
+    display: grid;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 1rem;
+  }
+  .testi__card figcaption span {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+  .faq-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    margin-top: clamp(4rem, 8vw, 7rem);
+    align-items: start;
+  }
+
+  @media (max-width: 1020px) {
+    .hero__in {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .hero__art {
+      max-width: 520px;
+      width: 100%;
+      margin-inline: auto;
+    }
+    .serv {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .serv__card {
+      min-height: 380px;
+    }
+    .stats__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .stat {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .stat:nth-child(-n + 2) {
+      border-top: 0;
+    }
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .steps__line {
+      display: none;
+    }
+    .faq-wrap {
+      grid-template-columns: 1fr;
+    }
+    .tabs {
+      justify-self: start;
+    }
+  }
+  @media (max-width: 700px) {
+    .serv,
+    .testi,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .bento {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 180px;
+    }
+    .bento__item--1,
+    .bento__item--5 {
+      grid-column: span 2;
+    }
+    .bento__item--4,
+    .bento__item--6 {
+      grid-row: span 1;
+    }
+    .bento__cap {
+      font-size: 1.05rem;
+    }
+  }
+</style>

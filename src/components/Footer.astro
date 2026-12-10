@@ -21,20 +21,20 @@ import { EQUIPOS } from "../data/equipos";
       <p>Alquiler, venta y mantenimiento de plataformas elevadoras. Equipos certificados y atención inmediata en Lima y provincia.</p>
     </div>
     <div>
-      <h4>Navegación</h4>
+      <h3 class="ft__h">Navegación</h3>
       <ul>
         <li><a href="/">Inicio</a></li>
         {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
       </ul>
     </div>
     <div>
-      <h4>Equipos</h4>
+      <h3 class="ft__h">Equipos</h3>
       <ul>
         {EQUIPOS.map((e) => <li><a href={`/equipos/${e.slug}/`}>{e.nombre}</a></li>)}
       </ul>
     </div>
     <div>
-      <h4>Contacto</h4>
+      <h3 class="ft__h">Contacto</h3>
       <ul class="ft__contacto">
         <li><Icon name="pin" /> {SITE.ciudad}</li>
         <li><Icon name="phone" /> <a href={`tel:${SITE.telefonoIntl}`}>{SITE.telefono}</a></li>
@@ -87,7 +87,7 @@ import { EQUIPOS } from "../data/equipos";
   .ft :global(.ft__logo) {
     width: 190px;
   }
-  .ft h4 {
+  .ft .ft__h {
     font-size: 1rem;
     letter-spacing: 0.18em;
     color: var(--muted);

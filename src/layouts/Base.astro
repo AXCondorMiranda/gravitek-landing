@@ -7,6 +7,8 @@ import Icon from "../components/Icon.astro";
 import { SITE, wa } from "../data/site";
 import ogDefault from "../assets/proyectos/2026-08-16_brazo-telescopico_palacio-de-gobierno.jpeg";
 import favicon from "../assets/marca/favicon.png";
+import fuenteTitulos from "@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url";
+import fuenteTexto from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -47,6 +49,9 @@ const negocio = {
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href={icon.src} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={fuenteTitulos} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuenteTexto} as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
@@ -61,8 +66,9 @@ const negocio = {
 
     <script type="application/ld+json" set:html={JSON.stringify([negocio, ...jsonLd])} />
 
-    <!-- Google Ads (gtag.js) -->
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.googleAds}`}></script>
+    <!-- Google Ads (gtag.js): la cola se crea al instante y la librería se descarga
+         cuando la página terminó de cargar, para no frenar la primera pintura.
+         Los eventos (conversiones) que ocurran antes quedan en dataLayer y se envían al cargar. -->
     <script is:inline define:vars={{ id: SITE.googleAds }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -71,6 +77,20 @@ const negocio = {
       window.gtag = gtag;
       gtag("js", new Date());
       gtag("config", id);
+      var cargarGtag = function () {
+        if (window.__gtagCargado) return;
+        window.__gtagCargado = true;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.appendChild(s);
+      };
+      if (document.readyState === "complete") cargarGtag();
+      else window.addEventListener("load", cargarGtag, { once: true });
+      // si el usuario interactúa antes de que termine la carga, se descarga de inmediato
+      ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+        window.addEventListener(ev, cargarGtag, { once: true, passive: true });
+      });
     </script>
   </head>
   <body>

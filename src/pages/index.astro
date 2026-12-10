@@ -100,7 +100,7 @@ const faqLd = {
         {
           servicios.map((s, i) => (
             <a href={s.href} class="serv__card reveal" data-tilt style={`--d:${i * 0.08}s`}>
-              <Image src={s.img} alt="" widths={[400, 700]} sizes="(max-width: 700px) 92vw, 300px" loading="lazy" />
+              <Image src={s.img} alt="" widths={[320, 480, 720]} sizes="(max-width: 700px) 92vw, (max-width: 1020px) 46vw, 300px" loading="lazy" />
               <span class="serv__shade" />
               <span class="serv__num">0{i + 1}</span>
               <span class="serv__body">
@@ -365,7 +365,7 @@ const faqLd = {
     from { transform: translateY(105%); }
   }
   @keyframes fade {
-    from { opacity: 0; transform: translateY(20px); }
+    from { transform: translateY(20px); }
   }
 
   .marquee {

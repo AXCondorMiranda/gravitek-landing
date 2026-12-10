@@ -13,6 +13,7 @@
   --muted: #a5a3a8;
   --red: #b1211f;
   --red-hot: #e2382f;
+  --red-text: #f0574d; /* rojo para texto pequeño sobre fondo oscuro (contraste AA) */
   --graphite: #5c575d;
   --paper: #f2f0ec;
   --paper-2: #e6e3dd;
@@ -135,7 +136,7 @@ p {
   font-size: 0.95rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--red-hot);
+  color: var(--red-text);
   margin-bottom: 1rem;
 }
 

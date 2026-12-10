@@ -8,7 +8,7 @@ export const SITE = {
   email: "ventas@gravitek.pe",
   ciudad: "Lima, Perú",
   descripcion:
-    "Alquiler, venta y mantenimiento de plataformas elevadoras tipo tijera y manlift en Lima y provincia. Entrega inmediata en obra, equipos certificados y soporte técnico especializado.",
+    "Alquiler, venta y mantenimiento de plataformas tijera y manlift en Lima y provincia. Entrega inmediata en obra, equipos certificados y soporte 24/7.",
   googleAds: "AW-18069523321",
   conversion: "AW-18069523321/KPrLCLyXr50cEPmWnKhD",
 };

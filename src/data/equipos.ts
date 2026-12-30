@@ -24,6 +24,8 @@ export interface Equipo {
   imagen: ImageMetadata;
   resumen: string;
   idealPara: string[];
+  /** Precio de alquiler «desde», en soles por día. Sin valor: se muestra «a cotizar». */
+  precioDesde?: number;
 }
 
 export const CATEGORIAS: Record<Categoria, { nombre: string; corto: string; descripcion: string }> = {
@@ -54,6 +56,7 @@ export const EQUIPOS: Equipo[] = [
     resumen:
       "Compacta, silenciosa y sin emisiones. Pasa por puertas estándar y trabaja sobre pisos terminados sin dañarlos.",
     idealPara: ["Retail y tiendas", "Instalaciones eléctricas", "Mantenimiento de luminarias", "Oficinas y centros comerciales"],
+    precioDesde: 100,
   },
   {
     slug: "plataforma-tijera-10m",
@@ -99,7 +102,7 @@ export const EQUIPOS: Equipo[] = [
     categoria: "tijera",
     nombre: "Plataforma tijera 18 m",
     altura: 18,
-    modelos: "Haulotte H18SX",
+    modelos: "Haulotte H18SX · Genie GS-5390RT · Skyjack SJ9250RT (17 m)",
     energia: "Diésel",
     uso: "Exteriores · todo terreno",
     imagen: tijera18,

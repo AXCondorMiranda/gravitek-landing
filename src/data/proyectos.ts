@@ -73,6 +73,6 @@ export const VIDEOS: Video[] = [
   { archivo: "2026-12-03_carga_brazo-haulotte-ha26px_cama-baja", titulo: "Carga de HA26PX en cama baja", tipo: "logistica" },
   { archivo: "2026-12-05_carga-montacargas_tijera-jlg-3246es", titulo: "Carga con montacargas", tipo: "logistica" },
   { archivo: "2026-10-14_despacho-flota_camion-plataforma", titulo: "Despacho de flota", tipo: "logistica" },
-  { archivo: "2026-07-13_traslado-nocturno_tijera-genie-gs5390", titulo: "Traslado nocturno Genie GS-5390", tipo: "logistica" },
+  { archivo: "2026-07-13_traslado-nocturno_tijera-genie-gs5390", titulo: "Traslado nocturno Genie GS-5390RT", tipo: "logistica", equipo: "plataforma-tijera-18m" },
   { archivo: "2026-12-06_traslado-nocturno_tijeras-skyjack", titulo: "Traslado nocturno de tijeras Skyjack", tipo: "logistica" },
 ];

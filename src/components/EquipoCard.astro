@@ -21,6 +21,7 @@ const { equipo: e, delay = 0 } = Astro.props;
   <div class="eq__body">
     <h3><a href={`/equipos/${e.slug}/`}>{e.nombre}</a></h3>
     <p class="eq__models">{e.modelos}</p>
+    {e.precioDesde && <p class="eq__precio">Desde S/ {e.precioDesde} por día</p>}
     <ul class="eq__specs">
       <li><Icon name={e.energia.toLowerCase().startsWith("diésel") ? "fuel" : "bolt"} />{e.energia}</li>
       <li><Icon name="height" />{e.uso}</li>
@@ -33,6 +34,11 @@ const { equipo: e, delay = 0 } = Astro.props;
 </article>
 
 <style>
+  .eq__precio {
+    color: var(--yellow);
+    font-weight: 600;
+    margin-top: 0.4rem;
+  }
   .eq {
     display: flex;
     flex-direction: column;

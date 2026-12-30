@@ -3,6 +3,7 @@ import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
 import { NAV, SITE, wa } from "../data/site";
 import { EQUIPOS } from "../data/equipos";
+import { LANDINGS } from "../data/landings";
 ---
 
 <footer class="ft">
@@ -30,6 +31,7 @@ import { EQUIPOS } from "../data/equipos";
     <div>
       <h3 class="ft__h">Equipos</h3>
       <ul>
+        {LANDINGS.map((l) => <li><a href={`/${l.slug}/`}>Alquiler de {l.miga.toLowerCase()}</a></li>)}
         {EQUIPOS.map((e) => <li><a href={`/equipos/${e.slug}/`}>{e.nombre}</a></li>)}
       </ul>
     </div>

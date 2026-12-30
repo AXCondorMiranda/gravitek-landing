@@ -6,6 +6,7 @@ import EquipoCard from "../../components/EquipoCard.astro";
 import { EQUIPOS, CATEGORIAS, type Equipo } from "../../data/equipos";
 import VideoReel from "../../components/VideoReel.astro";
 import { FOTOS, VIDEOS } from "../../data/proyectos";
+import { landingDe } from "../../data/landings";
 import { SITE, wa } from "../../data/site";
 
 export function getStaticPaths() {
@@ -16,6 +17,7 @@ interface Props {
 }
 const { equipo: e } = Astro.props;
 const cat = CATEGORIAS[e.categoria];
+const landing = landingDe(e.categoria);
 const relacionados = EQUIPOS.filter((x) => x.slug !== e.slug)
   .sort((a, b) => Math.abs(a.altura - e.altura) - Math.abs(b.altura - e.altura))
   .slice(0, 3);
@@ -30,6 +32,7 @@ const specs = [
   { k: "Energía", v: e.energia },
   { k: "Uso recomendado", v: e.uso },
   { k: "Alquiler mínimo", v: "1 día" },
+  ...(e.precioDesde ? [{ k: "Precio de alquiler", v: `Desde S/ ${e.precioDesde} por día` }] : []),
 ];
 const producto = {
   "@context": "https://schema.org",
@@ -52,7 +55,7 @@ const producto = {
     <div class="container ficha__in">
       <div class="ficha__copy">
         <nav class="migas" aria-label="Ruta">
-          <a href="/">Inicio</a><span>/</span><a href="/alquiler/">Alquiler</a><span>/</span><span>{e.nombre}</span>
+          <a href="/">Inicio</a><span>/</span><a href="/alquiler/">Alquiler</a><span>/</span><a href={`/${landing.slug}/`}>{landing.miga}</a><span>/</span><span>{e.nombre}</span>
         </nav>
         <span class="eyebrow">{cat.nombre}</span>
         <h1><small>Alquiler de </small>{e.nombre}<small> en Lima</small></h1>

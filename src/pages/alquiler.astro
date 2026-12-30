@@ -5,6 +5,7 @@ import EquipoCard from "../components/EquipoCard.astro";
 import HeightCalculator from "../components/HeightCalculator.astro";
 import Icon from "../components/Icon.astro";
 import { EQUIPOS, CATEGORIAS, type Categoria } from "../data/equipos";
+import { landingDe } from "../data/landings";
 import { wa } from "../data/site";
 import hero from "../assets/proyectos/2026-08-16_plataformas-tijera_genie_nave-industrial.jpeg";
 
@@ -52,7 +53,10 @@ const itemList = {
               <span class="eyebrow">{EQUIPOS.filter((e) => e.categoria === c).length} alturas disponibles</span>
               <h2>{CATEGORIAS[c].nombre}</h2>
             </div>
-            <p class="lead">{CATEGORIAS[c].descripcion}</p>
+            <div>
+              <p class="lead">{CATEGORIAS[c].descripcion}</p>
+              <a href={`/${landingDe(c).slug}/`} class="btn btn--ghost" style="margin-top:1.2rem">{c === "manlift" ? "Alquiler de manlift en Lima" : "Alquiler de tijeras en Lima"} <Icon name="arrow" /></a>
+            </div>
           </div>
           <div class="grid">
             {EQUIPOS.filter((e) => e.categoria === c).map((e, i) => <EquipoCard equipo={e} delay={(i % 3) * 0.08} />)}

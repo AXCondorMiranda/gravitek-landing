@@ -1,0 +1,75 @@
+---
+import type { FichaTecnica } from "../data/fichas";
+interface Props {
+  modelos: FichaTecnica[];
+}
+const { modelos } = Astro.props;
+const n = (x: number, d = 2) => x.toFixed(d).replace(".", ",");
+const filas: { k: string; v: (m: FichaTecnica) => string }[] = [
+  { k: "Altura de trabajo", v: (m) => `${n(m.trabajo)} m` },
+  { k: "Altura de plataforma", v: (m) => `${n(m.plataforma)} m` },
+  { k: "Capacidad de carga", v: (m) => `${m.carga} kg${m.cargaNota ? ` (${m.cargaNota})` : ""}` },
+  { k: "Personas", v: (m) => (m.personas ? `Hasta ${m.personas}` : "Consultar") },
+  { k: "Tamaño de plataforma", v: (m) => m.cesta },
+  { k: "Extensión deslizable", v: (m) => `${n(m.extension)} m` },
+  { k: "Ancho total", v: (m) => `${n(m.ancho)} m` },
+  { k: "Largo total", v: (m) => `${n(m.largo)} m` },
+  { k: "Alto replegado", v: (m) => `${n(m.alto)} m` },
+  { k: "Alto con barandillas plegadas", v: (m) => (m.altoPlegado ? `${n(m.altoPlegado)} m` : "—") },
+  { k: "Peso", v: (m) => `${m.peso} kg` },
+  { k: "Pendiente máxima", v: (m) => `${m.pendiente} %` },
+  { k: "Energía", v: (m) => m.energia },
+];
+---
+
+<div class="ft" tabindex="0" role="region" aria-label="Ficha técnica">
+  <table style={`--min:${modelos.length > 1 ? 200 + modelos.length * 170 : 0}px`}>
+    <thead>
+      <tr><th scope="col">Dato</th>{modelos.map((m) => <th scope="col">{m.modelo}</th>)}</tr>
+    </thead>
+    <tbody>
+      {filas.map((f) => (
+        <tr><th scope="row">{f.k}</th>{modelos.map((m) => <td>{f.v(m)}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="ft__nota">Datos del fabricante. Pueden variar según el año y las opciones del equipo; te confirmamos los del que recibirás.</p>
+
+<style>
+  .ft {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  table {
+    width: 100%;
+    min-width: var(--min);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    background: var(--steel);
+  }
+  tbody th {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  td {
+    font-weight: 600;
+  }
+  .ft__nota {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.9rem;
+  }
+</style>

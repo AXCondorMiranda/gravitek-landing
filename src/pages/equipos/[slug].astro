@@ -6,6 +6,9 @@ import EquipoCard from "../../components/EquipoCard.astro";
 import { EQUIPOS, CATEGORIAS, type Equipo } from "../../data/equipos";
 import VideoReel from "../../components/VideoReel.astro";
 import { FOTOS, VIDEOS } from "../../data/proyectos";
+import { FICHAS } from "../../data/fichas";
+import FichaTecnica from "../../components/FichaTecnica.astro";
+import Faq from "../../components/Faq.astro";
 import { landingDe } from "../../data/landings";
 import { SITE, wa } from "../../data/site";
 
@@ -25,6 +28,13 @@ const relacionados = EQUIPOS.filter((x) => x.slug !== e.slug)
 const propias = FOTOS.filter((f) => f.equipo === e.slug);
 const enObra = [...propias, ...FOTOS.filter((f) => f.tipo === e.categoria && !f.equipo)].slice(0, Math.max(3, propias.length));
 const videos = VIDEOS.filter((v) => v.equipo === e.slug);
+const ficha = FICHAS[e.slug];
+const cargaMax = ficha && Math.max(...ficha.modelos.map((m) => m.carga));
+const faqLd = ficha && {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: ficha.faq.map((f) => ({ "@type": "Question", name: f.p, acceptedAnswer: { "@type": "Answer", text: f.r } })),
+};
 const specs = [
   { k: "Altura de trabajo", v: `${e.altura} m` },
   { k: "Tipo", v: cat.corto === "Tijera" ? "Plataforma tijera" : "Brazo articulado / telescópico" },
@@ -47,9 +57,13 @@ const producto = {
 
 <Base
   title={`Alquiler de ${e.nombre} en Lima`}
-  description={`Alquiler de ${e.nombre.toLowerCase()} en Lima: ${e.modelos}. ${e.energia}. Entrega inmediata en obra y soporte técnico.`}
+  description={
+    ficha
+      ? `Alquiler de ${e.nombre.toLowerCase()} en Lima y Callao. Ficha técnica con medidas, peso y carga de hasta ${cargaMax} kg. Entrega en obra y soporte técnico.`
+      : `Alquiler de ${e.nombre.toLowerCase()} en Lima: ${e.modelos}. ${e.energia}. Entrega inmediata en obra y soporte técnico.`
+  }
   image={e.imagen}
-  jsonLd={[producto]}
+  jsonLd={faqLd ? [producto, faqLd] : [producto]}
 >
   <section class="ficha blueprint">
     <div class="container ficha__in">
@@ -101,6 +115,28 @@ const producto = {
       </ul>
     </div>
   </section>
+
+  {
+    ficha && (
+      <>
+        <section class="section" id="ficha-tecnica">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Medidas, peso y carga</span>
+              <h2>Ficha técnica</h2>
+            </div>
+            <FichaTecnica modelos={ficha.modelos} />
+          </div>
+        </section>
+        <section class="section section--paper">
+          <div class="container ideal">
+            <h2>Preguntas sobre este equipo</h2>
+            <Faq items={ficha.faq} />
+          </div>
+        </section>
+      </>
+    )
+  }
 
   {
     enObra.length > 0 && (

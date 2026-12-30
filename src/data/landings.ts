@@ -84,8 +84,8 @@ export const LANDINGS: Landing[] = [
     elegir: [
       { t: "Altura de trabajo", d: "Mide hasta donde llegarán las manos. El piso de la canastilla queda unos 2 metros por debajo de esa altura." },
       { t: "Piso y terreno", d: "Las eléctricas necesitan piso firme y nivelado. Para terreno de obra o irregular, elige una diésel todo terreno." },
-      { t: "Ancho de paso", d: "Mide puertas, pasillos y ascensores de carga. Las tijeras de 8 metros son las más compactas y pasan por puertas estándar." },
-      { t: "Peso sobre el piso", d: "En altillos, sótanos o losas, consulta antes cuánto peso admite el piso. Te damos el peso del equipo para que lo verifiques." },
+      { t: "Ancho de paso", d: "Mide puertas, pasillos y ascensores de carga. Las tijeras de 8 metros son las más compactas: miden entre 0,76 y 0,81 m de ancho." },
+      { t: "Peso sobre el piso", d: "En altillos, sótanos o losas, consulta antes cuánto peso admite el piso. Una tijera de 8 metros pesa desde 1170 kg y una de 18 metros supera las 6 toneladas." },
     ],
     usos: [
       { t: "Tiendas y centros comerciales", d: "Implementación, señalética y luminarias, incluso fuera del horario de atención." },

@@ -41,7 +41,7 @@ export const LANDINGS: Landing[] = [
     },
     elegir: [
       { t: "Altura de trabajo", d: "Mide hasta el punto donde trabajarán las manos, no hasta el piso de la canastilla. Entre ambos suele haber unos 2 metros." },
-      { t: "Alcance horizontal", d: "Calcula cuántos metros separan el lugar donde puede estacionarse el equipo del punto de trabajo. Es el dato que más se olvida." },
+      { t: "Alcance horizontal", d: "Calcula cuántos metros separan el lugar donde puede estacionarse el equipo del punto de trabajo. Llegan de 10,6 m en la Haulotte HA18PX a 18,29 m en la Genie Z-80/60." },
       { t: "Articulado o telescópico", d: "El articulado se dobla para esquivar obstáculos. El telescópico se extiende en línea recta y da más alcance en espacios abiertos." },
       { t: "Diésel o eléctrico", d: "Diésel para exteriores y terreno de obra. Eléctrico para interiores o zonas donde no se admiten humos ni ruido." },
     ],
@@ -84,7 +84,7 @@ export const LANDINGS: Landing[] = [
     elegir: [
       { t: "Altura de trabajo", d: "Mide hasta donde llegarán las manos. El piso de la canastilla queda unos 2 metros por debajo de esa altura." },
       { t: "Piso y terreno", d: "Las eléctricas necesitan piso firme y nivelado. Para terreno de obra o irregular, elige una diésel todo terreno." },
-      { t: "Ancho de paso", d: "Mide puertas, pasillos y ascensores de carga. Las tijeras de 8 metros son las más compactas: miden entre 0,76 y 0,81 m de ancho." },
+      { t: "Ancho de paso", d: "Mide puertas, pasillos y ascensores de carga. Las tijeras de 8 metros son las más compactas: miden entre 0,76 y 0,84 m de ancho." },
       { t: "Peso sobre el piso", d: "En altillos, sótanos o losas, consulta antes cuánto peso admite el piso. Una tijera de 8 metros pesa desde 1170 kg y una de 18 metros supera las 6 toneladas." },
     ],
     usos: [

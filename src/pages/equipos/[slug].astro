@@ -59,7 +59,7 @@ const producto = {
   title={`Alquiler de ${e.nombre} en Lima`}
   description={
     ficha
-      ? `Alquiler de ${e.nombre.toLowerCase()} en Lima y Callao. Ficha técnica con medidas, peso y carga de hasta ${cargaMax} kg. Entrega en obra y soporte técnico.`
+      ? `Alquiler de ${e.nombre.toLowerCase()} en Lima y Callao. Ficha técnica con ${e.categoria === "manlift" ? "alcance, medidas, peso y carga" : `medidas, peso y carga de hasta ${cargaMax} kg`}. Entrega en obra y soporte técnico.`
       : `Alquiler de ${e.nombre.toLowerCase()} en Lima: ${e.modelos}. ${e.energia}. Entrega inmediata en obra y soporte técnico.`
   }
   image={e.imagen}
@@ -122,7 +122,7 @@ const producto = {
         <section class="section" id="ficha-tecnica">
           <div class="container">
             <div class="section-head">
-              <span class="eyebrow">Medidas, peso y carga</span>
+              <span class="eyebrow">{e.categoria === "manlift" ? "Alcance, medidas y peso" : "Medidas, peso y carga"}</span>
               <h2>Ficha técnica</h2>
             </div>
             <FichaTecnica modelos={ficha.modelos} />

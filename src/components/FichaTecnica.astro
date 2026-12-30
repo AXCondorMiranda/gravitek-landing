@@ -5,21 +5,25 @@ interface Props {
 }
 const { modelos } = Astro.props;
 const n = (x: number, d = 2) => x.toFixed(d).replace(".", ",");
-const filas: { k: string; v: (m: FichaTecnica) => string }[] = [
+const metros = (x?: number) => (x ? `${n(x)} m` : undefined);
+// Una fila sin dato en ningún modelo no se muestra
+const filas = ([
   { k: "Altura de trabajo", v: (m) => `${n(m.trabajo)} m` },
   { k: "Altura de plataforma", v: (m) => `${n(m.plataforma)} m` },
+  { k: "Alcance horizontal", v: (m) => metros(m.alcance) },
+  { k: "Altura libre sobre obstáculos", v: (m) => metros(m.articulacion) },
   { k: "Capacidad de carga", v: (m) => `${m.carga} kg${m.cargaNota ? ` (${m.cargaNota})` : ""}` },
-  { k: "Personas", v: (m) => (m.personas ? `Hasta ${m.personas}` : "Consultar") },
+  { k: "Personas", v: (m) => (m.personas ? `Hasta ${m.personas}` : undefined) },
   { k: "Tamaño de plataforma", v: (m) => m.cesta },
-  { k: "Extensión deslizable", v: (m) => `${n(m.extension)} m` },
+  { k: "Extensión deslizable", v: (m) => metros(m.extension) },
   { k: "Ancho total", v: (m) => `${n(m.ancho)} m` },
   { k: "Largo total", v: (m) => `${n(m.largo)} m` },
   { k: "Alto replegado", v: (m) => `${n(m.alto)} m` },
-  { k: "Alto con barandillas plegadas", v: (m) => (m.altoPlegado ? `${n(m.altoPlegado)} m` : "—") },
+  { k: "Alto con barandillas plegadas", v: (m) => metros(m.altoPlegado) },
   { k: "Peso", v: (m) => `${m.peso} kg` },
-  { k: "Pendiente máxima", v: (m) => `${m.pendiente} %` },
+  { k: "Pendiente máxima", v: (m) => `${m.pendiente} %${m.pendienteNota ? ` (${m.pendienteNota})` : ""}` },
   { k: "Energía", v: (m) => m.energia },
-];
+] as { k: string; v: (m: FichaTecnica) => string | undefined }[]).filter((f) => modelos.some((m) => f.v(m)));
 ---
 
 <div class="ft" tabindex="0" role="region" aria-label="Ficha técnica">
@@ -29,7 +33,7 @@ const filas: { k: string; v: (m: FichaTecnica) => string }[] = [
     </thead>
     <tbody>
       {filas.map((f) => (
-        <tr><th scope="row">{f.k}</th>{modelos.map((m) => <td>{f.v(m)}</td>)}</tr>
+        <tr><th scope="row">{f.k}</th>{modelos.map((m) => <td>{f.v(m) ?? "Consultar"}</td>)}</tr>
       ))}
     </tbody>
   </table>

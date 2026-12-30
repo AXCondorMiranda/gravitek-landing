@@ -6,7 +6,10 @@ export const SITE = {
   telefonoIntl: "+51923428761",
   whatsapp: "51923428761",
   email: "ventas@gravitek.pe",
-  ciudad: "Lima, Perú",
+  direccion: "Las Lomas de Oquendo Mz. B Lote 28",
+  distrito: "Callao",
+  mapa: "https://www.google.com/maps/search/?api=1&query=Las+Lomas+de+Oquendo+Mz+B+Lote+28+Callao",
+  horario: "Lun a vie 8:00–18:00 · Sáb 8:00–13:00",
   descripcion:
     "Alquiler, venta y mantenimiento de plataformas tijera y manlift en Lima y provincia. Entrega inmediata en obra, equipos certificados y soporte 24/7.",
   googleAds: "AW-18069523321",

@@ -8,11 +8,11 @@ import hero from "../assets/fondos/bg-cta.webp";
 ---
 
 <Base
-  title="Contacto y Cotizaciones"
+  title="Cotiza Alquiler de Manlift y Plataformas en Lima"
   description="Cotiza el alquiler, compra o mantenimiento de plataformas elevadoras con Gravitek. Respuesta inmediata por WhatsApp al 923 428 761."
   image={hero}
 >
-  <PageHero eyebrow="Contacto" title="Cotiza en <em>minutos</em>" lead="Completa los datos y te llevamos a WhatsApp con tu solicitud lista para enviar. Sin formularios que esperan respuesta." image={hero} migas={[{ href: "/contacto/", label: "Contacto" }]} />
+  <PageHero eyebrow="Contacto" title="Cotiza tu manlift o plataforma <em>en minutos</em>" lead="Completa los datos y te llevamos a WhatsApp con tu solicitud lista para enviar. Sin formularios que esperan respuesta." image={hero} migas={[{ href: "/contacto/", label: "Contacto" }]} />
 
   <section class="section">
     <div class="container ct">
@@ -90,8 +90,16 @@ import hero from "../assets/fondos/bg-cta.webp";
           <Icon name="mail" />
           <div><small>Correo</small><strong>{SITE.email}</strong></div>
         </a>
-        <div class="side__card">
+        <a href={SITE.mapa} target="_blank" rel="noopener noreferrer" class="side__card">
           <Icon name="pin" />
+          <div><small>Visítanos · Cómo llegar</small><strong>{SITE.direccion}, {SITE.distrito}</strong></div>
+        </a>
+        <div class="side__card">
+          <Icon name="clock" />
+          <div><small>Horario de atención</small><strong>{SITE.horario}</strong></div>
+        </div>
+        <div class="side__card">
+          <Icon name="truck" />
           <div><small>Cobertura</small><strong>Lima y provincia</strong></div>
         </div>
         <div class="side__card">

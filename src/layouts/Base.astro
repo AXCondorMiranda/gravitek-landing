@@ -32,8 +32,12 @@ const negocio = {
   telephone: SITE.telefonoIntl,
   email: SITE.email,
   image: new URL(og.src, SITE.url).href,
-  address: { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
-  areaServed: ["Lima", "Perú"],
+  address: { "@type": "PostalAddress", streetAddress: SITE.direccion, addressLocality: SITE.distrito, addressRegion: "Callao", addressCountry: "PE" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "13:00" },
+  ],
+  areaServed: ["Lima", "Callao", "Perú"],
 };
 ---
 
@@ -77,7 +81,10 @@ const negocio = {
       window.gtag = gtag;
       gtag("js", new Date());
       gtag("config", id);
+      // En local (dev, preview o el celular en la red de casa) no se descarga: así las pruebas no cuentan como conversiones
+      var esLocal = /^(localhost|127\.|\[::1\]|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
       var cargarGtag = function () {
+        if (esLocal) return;
         if (window.__gtagCargado) return;
         window.__gtagCargado = true;
         var s = document.createElement("script");

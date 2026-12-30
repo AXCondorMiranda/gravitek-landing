@@ -21,9 +21,16 @@ export interface Foto {
   lugar: string;
   tipo: TipoProyecto;
   destacada?: boolean;
+  /** slug del equipo que aparece, para mostrarlo en su ficha */
+  equipo?: string;
 }
 
 export const FOTOS: Foto[] = [
+  { imagen: foto("2026-12_manlift-26m-haulotte-ha26px_totem-centro-comercial"), titulo: "Manlift de 26 m en tótem de centro comercial", lugar: "Lima", tipo: "manlift", destacada: true, equipo: "manlift-26m" },
+  { imagen: foto("2026-12-23_manlift-26m-haulotte-ha26px_estructura-metalica-nocturno"), titulo: "Haulotte HA26PX en montaje nocturno de estructura metálica", lugar: "San Miguel, Lima", tipo: "manlift", equipo: "manlift-26m" },
+  { imagen: foto("2026-12_manlift-26m-haulotte-ha26px_totem-publicitario-nocturno"), titulo: "Trabajo nocturno en tótem publicitario con manlift de 26 m", lugar: "Lima", tipo: "manlift", equipo: "manlift-26m" },
+  { imagen: foto("2026-12-23_manlift-26m-haulotte-ha26px_vista-desde-altura"), titulo: "Operarios en canastilla de manlift de 26 m", lugar: "San Miguel, Lima", tipo: "manlift", equipo: "manlift-26m" },
+  { imagen: foto("2026-12_manlift-26m-haulotte-ha26px_brazo-extendido"), titulo: "Brazo articulado Haulotte HA26PX extendido", lugar: "Lima", tipo: "manlift", equipo: "manlift-26m" },
   { imagen: foto("2026-08-16_brazo-telescopico_palacio-de-gobierno"), titulo: "Brazo telescópico en edificio patrimonial", lugar: "Centro Histórico de Lima", tipo: "manlift", destacada: true },
   { imagen: foto("2026-08-16_brazo-articulado_nocturno-local-comercial"), titulo: "Instalación nocturna en local comercial", lugar: "Lima", tipo: "manlift", destacada: true },
   { imagen: foto("2026-08-16_plataforma-tijera_centro-entretenimiento"), titulo: "Tijera en centro de entretenimiento", lugar: "Lima", tipo: "tijera", destacada: true },
@@ -50,10 +57,14 @@ export interface Video {
   archivo: string;
   titulo: string;
   tipo: TipoProyecto;
+  equipo?: string;
 }
 
 export const VIDEOS: Video[] = [
-  { archivo: "2026-12-05_brazo-haulotte-ha26px_tendido-electrico", titulo: "Haulotte HA26PX en tendido eléctrico", tipo: "manlift" },
+  { archivo: "2026-12_poda-altura_manlift-26m-canastilla", titulo: "Poda en altura con manlift de 26 m", tipo: "manlift", equipo: "manlift-26m" },
+  { archivo: "2026-12_poda-arboles_manlift-26m-haulotte-ha26px", titulo: "Poda de árboles con Haulotte HA26PX", tipo: "manlift", equipo: "manlift-26m" },
+  { archivo: "2026-12_manlift-26m-haulotte-ha26px_desplazamiento", titulo: "Haulotte HA26PX en desplazamiento", tipo: "manlift", equipo: "manlift-26m" },
+  { archivo: "2026-12-05_brazo-haulotte-ha26px_tendido-electrico", titulo: "Haulotte HA26PX en tendido eléctrico", tipo: "manlift", equipo: "manlift-26m" },
   { archivo: "2026-12-04_vista-desde-canastilla_brazo-articulado", titulo: "Vista desde la canastilla", tipo: "manlift" },
   { archivo: "2026-12-03_tijera-todo-terreno_elevacion-almacen", titulo: "Elevación en almacén", tipo: "tijera" },
   { archivo: "2026-07-22_plataformas-tijera_trabajo-nave-industrial", titulo: "Trabajo en nave industrial", tipo: "tijera" },

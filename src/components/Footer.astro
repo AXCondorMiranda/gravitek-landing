@@ -36,7 +36,7 @@ import { EQUIPOS } from "../data/equipos";
     <div>
       <h3 class="ft__h">Contacto</h3>
       <ul class="ft__contacto">
-        <li><Icon name="pin" /> {SITE.ciudad}</li>
+        <li><Icon name="pin" /> <a href={SITE.mapa} target="_blank" rel="noopener noreferrer">{SITE.direccion}, {SITE.distrito}</a></li>
         <li><Icon name="phone" /> <a href={`tel:${SITE.telefonoIntl}`}>{SITE.telefono}</a></li>
         <li><Icon name="mail" /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li><Icon name="clock" /> Soporte técnico 24/7</li>
@@ -46,7 +46,7 @@ import { EQUIPOS } from "../data/equipos";
 
   <div class="container ft__bottom">
     <span>© {new Date().getFullYear()} {SITE.marca}. Todos los derechos reservados.</span>
-    <span>Lima · Perú</span>
+    <span>Callao · Lima · Perú</span>
   </div>
 </footer>
 

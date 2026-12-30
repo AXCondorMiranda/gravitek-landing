@@ -7,7 +7,7 @@ import tijera18 from "../assets/equipos/tijera-18m-pc.webp";
 import manlift16 from "../assets/equipos/manlift-16m-desktop.webp";
 import manlift18 from "../assets/equipos/manlift-18m-desktop.webp";
 import manlift20 from "../assets/equipos/manlift-20m-desktop.webp";
-import manlift26 from "../assets/equipos/manlift-26m-desktop.webp";
+import manlift26 from "../assets/equipos/manlift-26m-haulotte-ha26px.webp";
 import venta8 from "../assets/equipos/tijera-8m-venta.webp";
 import venta12 from "../assets/equipos/tijera-12m-venta.webp";
 
@@ -157,7 +157,7 @@ export const EQUIPOS: Equipo[] = [
     imagen: manlift26,
     resumen:
       "Nuestro equipo de mayor altura. Para proyectos industriales y de infraestructura de gran escala.",
-    idealPara: ["Infraestructura", "Tendido eléctrico", "Grandes estructuras", "Proyectos industriales"],
+    idealPara: ["Estructuras metálicas de gran altura", "Tótems y paneles publicitarios", "Tendido eléctrico", "Poda de árboles altos", "Infraestructura y proyectos industriales"],
   },
 ];
 

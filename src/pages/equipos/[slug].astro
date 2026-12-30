@@ -4,7 +4,8 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import EquipoCard from "../../components/EquipoCard.astro";
 import { EQUIPOS, CATEGORIAS, type Equipo } from "../../data/equipos";
-import { FOTOS } from "../../data/proyectos";
+import VideoReel from "../../components/VideoReel.astro";
+import { FOTOS, VIDEOS } from "../../data/proyectos";
 import { SITE, wa } from "../../data/site";
 
 export function getStaticPaths() {
@@ -18,7 +19,10 @@ const cat = CATEGORIAS[e.categoria];
 const relacionados = EQUIPOS.filter((x) => x.slug !== e.slug)
   .sort((a, b) => Math.abs(a.altura - e.altura) - Math.abs(b.altura - e.altura))
   .slice(0, 3);
-const enObra = FOTOS.filter((f) => f.tipo === e.categoria).slice(0, 3);
+// Primero las fotos de este mismo equipo; si no alcanzan, se completa con las de su categoría
+const propias = FOTOS.filter((f) => f.equipo === e.slug);
+const enObra = [...propias, ...FOTOS.filter((f) => f.tipo === e.categoria && !f.equipo)].slice(0, Math.max(3, propias.length));
+const videos = VIDEOS.filter((v) => v.equipo === e.slug);
 const specs = [
   { k: "Altura de trabajo", v: `${e.altura} m` },
   { k: "Tipo", v: cat.corto === "Tijera" ? "Plataforma tijera" : "Brazo articulado / telescópico" },
@@ -51,7 +55,7 @@ const producto = {
           <a href="/">Inicio</a><span>/</span><a href="/alquiler/">Alquiler</a><span>/</span><span>{e.nombre}</span>
         </nav>
         <span class="eyebrow">{cat.nombre}</span>
-        <h1>{e.nombre}</h1>
+        <h1><small>Alquiler de </small>{e.nombre}<small> en Lima</small></h1>
         <p class="lead">{e.resumen}</p>
 
         <dl class="specs">
@@ -102,7 +106,7 @@ const producto = {
           <div class="section-head section-head--split">
             <div>
               <span class="eyebrow">En obra</span>
-              <h2>{cat.nombre} trabajando</h2>
+              <h2>{propias.length > 0 ? e.nombre : cat.nombre} trabajando</h2>
             </div>
             <a href="/proyectos/" class="btn btn--ghost" style="justify-self:start">Ver proyectos <Icon name="arrow" /></a>
           </div>
@@ -114,6 +118,7 @@ const producto = {
               </figure>
             ))}
           </div>
+          {videos.length > 0 && <div class="obra__videos"><VideoReel videos={videos} layout="grilla" /></div>}
         </div>
       </section>
     )
@@ -142,6 +147,9 @@ const producto = {
     gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
   }
+  .obra__videos {
+    margin-top: 2.5rem;
+  }
   .migas {
     display: flex;
     flex-wrap: wrap;
@@ -155,6 +163,10 @@ const producto = {
   }
   .ficha h1 {
     font-size: clamp(3rem, 7vw, 5.6rem);
+  }
+  .ficha h1 small {
+    display: block;
+    font-size: 0.45em;
   }
   .specs {
     display: grid;
